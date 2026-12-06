@@ -1,0 +1,703 @@
+{
+ "cinejoy.pk": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/series/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "stable": true
+ },
+ "movy.sx": {
+  "movie": "/movie/{tmdb}?play=true",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}/{season}/{episode}?play=true",
+  "stable": true
+ },
+ "arrowtv.net": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}",
+  "stable": true
+ },
+ "chillflix.lol": {
+  "movie": "/movie/{tmdb}?play=true",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}?play=true&s={season}&e={episode}",
+  "stable": true
+ },
+ "popwatch.to": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "kaitotv.com": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}"
+ },
+ "cinebytv.com": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "streamgoblin.cc": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "cno.to": {
+  "movie": "/watch/{tmdb}",
+  "tv": "/show/{tmdb}",
+  "episode": "/watch/show/{tmdb}/{season}/{episode}",
+  "stable": true
+ },
+ "consumit.online": {
+  "movie": "/title/{tmdb}",
+  "tv": "/series/{tmdb}",
+  "episode": "/watch/series/{tmdb}?season={season}&episode={episode}"
+ },
+ "meowly.qzz.io": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/watch/tv/{tmdb}"
+ },
+ "nexa.mov": {
+  "movie": "/watch/tmdb-movie/{tmdb}",
+  "tv": "/watch/tmdb-tv/{tmdb}",
+  "episode": "/watch/tmdb-tv/{tmdb}/s{season}-e{episode}",
+  "stable": true
+ },
+ "cinecat.eu": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}"
+ },
+ "aether.st": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}",
+  "stable": true
+ },
+ "basementx.lol": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}"
+ },
+ "cinefork.net": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}"
+ },
+ "streamwatch.online": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}"
+ },
+ "peestream.in": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}"
+ },
+ "fmfau.com": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}"
+ },
+ "kdesa.stream": {
+  "movie": "/media/tmdb-movie-{tmdb}"
+ },
+ "atlantic.bz": {
+  "episode": "/watch/{tmdb}/{season}/{episode}",
+  "movie": "/watch/{tmdb}",
+  "tv": "/title/tv/{tmdb}",
+  "anime": "/anime/watch/{anilist}/{episode}?lang={audio}",
+  "audio": {
+   "sub": "sub",
+   "dub": "dub"
+  },
+  "stable": true
+ },
+ "flixer.gd": {
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/watch/tv/{tmdb}/1/1"
+ },
+ "meowtv.ru": {
+  "episode": "/play/tv/{tmdb}/{season}/{episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "cinelite.xyz": {
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "movie": "/watch/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": true
+ },
+ "dulo.mov": {
+  "episode": "/watch/tv/{tmdb}?s={season}&e={episode}",
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/title/tv/{tmdb}",
+  "stable": true
+ },
+ "lightflix.app": {
+  "episode": "/watch/tv/{tmdb}-{season}-{episode}",
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": true
+ },
+ "stellar.rip": {
+  "episode": "/watch/tv/{tmdb}-{season}-{episode}",
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": true
+ },
+ "mapple.fun": {
+  "episode": "/watch/tv/{tmdb}-{season}-{episode}",
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": true
+ },
+ "moviebite.org": {
+  "episode": "/watch/tv/{tmdb}/season/{season}/episode/{episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "movienerds.site": {
+  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "framextv.cc": {
+  "episode": "/watch/{tmdb}/{season}/{episode}",
+  "movie": "/watch/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": true
+ },
+ "moovie.fun": {
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "flixzy.mooo.com": {
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/watch/tv/{tmdb}"
+ },
+ "flixtrz.com": {
+  "episode": "/tv/{tmdb}/{season}/{episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "fliker.freebuff.app": {
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "rabbitmeow.online": {
+  "episode": "/player/tv/{tmdb}/{season}/{episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "cineruv.website": {
+  "episode": "/watch/{tmdb}/{season}/{episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "snowstream.vercel.app": {
+  "episode": "/tv/{tmdb}/watch?season={season}&episode={episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "m-zone.cc": {
+  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}",
+  "movie": "/details/movie/{tmdb}",
+  "tv": "/details/tv/{tmdb}"
+ },
+ "kofi.mov": {
+  "episode": "/watch/{tmdb}?type=tv&s={season}&e={episode}",
+  "movie": "/watch/{tmdb}?type=movie",
+  "tv": "/watch/{tmdb}?type=tv"
+ },
+ "7reels.cc": {
+  "episode": "/tv/{tmdb}/watch?s={season}&e={episode}",
+  "movie": "/movie/{tmdb}/watch",
+  "tv": "/tv/{tmdb}/watch"
+ },
+ "candlestream.xyz": {
+  "movie": "/watch/movie/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "tv": "/watch/tv/{tmdb}"
+ },
+ "novahd.cc": {
+  "movie": "/watch/m/{tmdb}",
+  "episode": "/watch/s/{tmdb}/{season}/{episode}",
+  "tv": "/s/{tmdb}"
+ },
+ "phland.org": {
+  "movie": "/watch/{tmdb}?me=movie",
+  "episode": "/watch/{tmdb}?s={season}&e={episode}&me=tv",
+  "tv": "/watch/{tmdb}?s=1&e=1&me=tv"
+ },
+ "animex.one": {
+  "anime": "/watch/anime-{anilist}-episode-{episode}"
+ },
+ "nekowatch.xyz": {
+  "anime": "/watch/{anilist}?ep={episode}&audio={audio}",
+  "audio": {
+   "sub": "sub",
+   "dub": "dub"
+  }
+ },
+ "anidap.lol": {
+  "anime": "/watch?id={anilist}&ep={episode}&type={audio}",
+  "audio": {
+   "sub": "sub",
+   "dub": "dub"
+  }
+ },
+ "animey.to": {
+  "anime": "/watch/x-{anilist}?episode={episode}&lang={audio}",
+  "audio": {
+   "sub": "sub",
+   "dub": "dub"
+  }
+ },
+ "anistream.one": {
+  "anime": "/watch/x-{anilist}-episode-{episode}"
+ },
+ "justanime.to": {
+  "anime": "/watch/{anilist}/x/episode/{episode}"
+ },
+ "kazora.cc": {
+  "anime": "/watch/{anilist}?ep={episode}"
+ },
+ "anixo.online": {
+  "anime": "/watch/{anilist}?ep={episode}"
+ },
+ "meguanime.com": {
+  "anime": "/anime/{anilist}/x?ep={episode}"
+ },
+ "anichan.to": {
+  "anime": "/watch/{anilist}/{episode}"
+ },
+ "aniclover.cc": {
+  "anime": "/watch/{anilist}/{episode}"
+ },
+ "yumezone.live": {
+  "anime": "/watch/{anilist}/{episode}"
+ },
+ "animedex.fun": {
+  "anime": "/watch/anime-{anilist}/ep-{episode}"
+ },
+ "anisnatch.top": {
+  "anime": "/anime/watch/{mal}?ep={episode}"
+ },
+ "watchanimez.me": {
+  "anime": "/watch/{anilist}?ep={episode}&cat={audio}",
+  "audio": {
+   "sub": "sub",
+   "dub": "dub"
+  }
+ },
+ "kyren.moe": {
+  "anime": "/player/{anilist}?ep={episode}"
+ },
+ "yomi.to": {
+  "anime": "/watch/x-{anilist}/{episode}"
+ },
+ "zen-bu.cc": {
+  "anime": "/anime/{anilist}/watch/{episode}"
+ },
+ "animelover.site": {
+  "anime": "/watch/{anilist}/episode-{episode}"
+ },
+ "animetvplus.xyz": {
+  "anime": "/watch/x-{mal}/episode-{episode}"
+ },
+ "kawaiianime.cc": {
+  "anime": "/watch/{anilist}?num={episode}"
+ },
+ "nippleflix.com": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "cinema.army": {
+  "tv": "/watch?id={tmdb}&type=tv"
+ },
+ "cinemove.cc": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/show/{tmdb}"
+ },
+ "overlook.cx": {
+  "movie": "/movies/{tmdb}",
+  "tv": "/shows/{tmdb}"
+ },
+ "bingr.one": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "anime": "/watch/anime/{anilist}/{episode}"
+ },
+ "cinetaro.to": {
+  "movie": "/details/{tmdb}?type=movie",
+  "tv": "/details/{tmdb}?type=tv"
+ },
+ "zoryva.me": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "67movies.st": {
+  "movie": "/details/movie/{tmdb}",
+  "tv": "/details/tv/{tmdb}"
+ },
+ "tonkacine.watch": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "fireflix4.pages.dev": {
+  "movie": "/movie?id={tmdb}",
+  "tv": "/tv?id={tmdb}"
+ },
+ "zencine.org": {
+  "movie": "/movies/{tmdb}",
+  "tv": "/series/{tmdb}"
+ },
+ "watch.cinewave.qzz.io": {
+  "movie": "/details/movie/{tmdb}",
+  "tv": "/details/tv/{tmdb}"
+ },
+ "cinestream2.kje.us": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/watch/tv/{tmdb}"
+ },
+ "cinevibe.cc": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "onoflix.live": {
+  "movie": "/watch/movie/{tmdb}"
+ },
+ "ernax.pro": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/series/{tmdb}"
+ },
+ "cine-nest-nine.vercel.app": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/watch/tv/{tmdb}"
+ },
+ "k-drama.in": {
+  "movie": "/detail/movie/x-{tmdb}",
+  "tv": "/detail/tv/x-{tmdb}"
+ },
+ "hivex.stream": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/watch/tv/{tmdb}"
+ },
+ "@late": [
+  "streamcorner",
+  "streamninja"
+ ],
+ "7movies.ws": {
+  "movie": "/movie/{tmdb}/watch",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}/watch?season={season}&episode={episode}",
+  "stable": true
+ },
+ "bingr.st": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}"
+ },
+ "ghostflix.st": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/play?id={tmdb}&type=tv&season={season}&episode={episode}"
+ },
+ "lemovie.site": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}"
+ },
+ "1waves.gd": {
+  "movie": "/movies/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}?streaming=true&season={season}&episode={episode}"
+ },
+ "anicine.live": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/watch/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?s={season}&e={episode}",
+  "anime": "/watch/anime/{mal}?ep={episode}&lang={audio}",
+  "audio": {
+   "sub": "sub",
+   "dub": "dub"
+  }
+ },
+ "shuttletv.pk": {
+  "episode": "/watch/{tmdb}?s={season}&e={episode}",
+  "movie": "/watch/{tmdb}",
+  "tv": "/watch/{tmdb}?s=1&e=1",
+  "stable": true
+ },
+ "sweetfox.st": {
+  "movie": "/#watch/movie/{tmdb}",
+  "tv": "/#title/tv/{tmdb}",
+  "episode": "/#watch/tv/{tmdb}?s={season}&e={episode}",
+  "cloudflare": true
+ },
+ "vivarium.st": {
+  "movie": "/m/{tmdb}",
+  "tv": "/s/{tmdb}",
+  "episode": "/s/{tmdb}?w=1&s={season}&e={episode}"
+ },
+ "vumeto.live": {
+  "movie": "/#/watch/movies/{tmdb}?type=movie",
+  "tv": "/#/title/series/{tmdb}?type=tv",
+  "episode": "/#/watch/series/{tmdb}?type=tv&season={season}&episode={episode}",
+  "stable": true
+ },
+ "basement.rest": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}",
+  "episode": "/media/tmdb-tv-{tmdb}/s{season}/e{episode}",
+  "anime": "/media/anilist-anime-{anilist}/{episode}",
+  "stable": true
+ },
+ "catflix.mov": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}"
+ },
+ "zetmoon.live": {
+  "movie": "/watch?type=movie&id={tmdb}",
+  "tv": "/watch?type=tv&id={tmdb}",
+  "episode": "/watch?type=tv&id={tmdb}&play=true&s={season}&e={episode}"
+ },
+ "primeshows.org": {
+  "movie": "/movies/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}"
+ },
+ "flystream.net": {
+  "movie": "/movie/{tmdb}?play=1",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}?play=1&season={season}&episode={episode}",
+  "anime": "/anime/anilist/{anilist}?play=1&episode={episode}",
+  "stable": true
+ },
+ "screenscape.me": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}"
+ },
+ "streamex.hn": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/watch/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?s={season}&e={episode}",
+  "anime": "/watch/anime/{anilist}?s=1&e={episode}"
+ },
+ "bingeflix.tv": {
+  "movie": "/movie/{tmdb}/details",
+  "tv": "/tv/{tmdb}/details",
+  "episode": "/tv/{tmdb}?season={season}&episode={episode}"
+ },
+ "pawflix.foo.ng": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}/{season}/{episode}",
+  "anime": "/anime/{anilist}?episode={episode}"
+ },
+ "fishystream-app.pages.dev": {
+  "movie": "/watch/{tmdb}?type=movie",
+  "tv": "/watch/{tmdb}?type=tv",
+  "episode": "/watch/{tmdb}?type=tv&season={season}&episode={episode}"
+ },
+ "watchorbit.me": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/player/tv/{tmdb}/{season}/{episode}"
+ },
+ "warflix.im": {
+  "movie": "/film/{tmdb}",
+  "tv": "/series/{tmdb}",
+  "episode": "/series/{tmdb}?season={season}&episode={episode}"
+ },
+ "youflex.top": {
+  "movie": "/watch?type=movie&id={tmdb}",
+  "tv": "/watch?type=tv&id={tmdb}",
+  "episode": "/watch?type=tv&id={tmdb}&s={season}&e={episode}"
+ },
+ "comvie.lol": {
+  "movie": "/title/movie/{tmdb}",
+  "tv": "/title/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?s={season}&e={episode}"
+ },
+ "aloso.vercel.app": {
+  "movie": "/detail/movie/{tmdb}",
+  "tv": "/detail/tv/{tmdb}",
+  "episode": "/detail/tv/{tmdb}?s={season}&e={episode}"
+ },
+ "cineshine.org": {
+  "movie": "/movie/detail/{tmdb}",
+  "tv": "/tv/detail/{tmdb}",
+  "episode": "/tv/watch/{tmdb}?season={season}&episode={episode}"
+ },
+ "heartiveplaystv.pages.dev": {
+  "movie": "/#/movie/{tmdb}",
+  "tv": "/#/tv/{tmdb}"
+ },
+ "flyflix.app": {
+  "movie": "/watch/{tmdb}",
+  "tv": "/watch/{tmdb}-tv",
+  "episode": "/watch/{tmdb}-tv?s={season}&e={episode}"
+ },
+ "aurorascreen.mov": {
+  "movie": "/movie.html?id={tmdb}",
+  "tv": "/tv.html?id={tmdb}"
+ },
+ "hdtoday.com.tr": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "allaboutmovies.pages.dev": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}?season={season}&episode={episode}"
+ },
+ "shonen.to": {
+  "anime": "/watch/{anilist}/{episode}?lang={audio}",
+  "audio": {
+   "sub": "sub",
+   "dub": "dub"
+  }
+ },
+ "2dhive.com": {
+  "anime": "/episode?anime={mal}&ep_num={episode}"
+ },
+ "anisnatch.cz": {
+  "anime": "/anime/watch/{mal}?ep={episode}"
+ },
+ "anixo.live": {
+  "anime": "/watch/{anilist}?ep={episode}"
+ },
+ "yenime.net": {
+  "anime": "/watch/{mal}/{episode}"
+ },
+ "tsukuyomi.tv": {
+  "anime": "/watch/{anilist}/{episode}"
+ },
+ "anigato.lol": {
+  "anime": "/watch/{anilist}/{episode}"
+ },
+ "reeflix.st": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/watch/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}"
+ },
+ "thugtv.st": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "zenox.lol": {
+  "movie": "/media/movie-{tmdb}",
+  "episode": "/media/series-{tmdb}-{season}-{episode}"
+ },
+ "4movie.in": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "watched.cx": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}?s={season}&e={episode}"
+ },
+ "greyboxtv.duckdns.org": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/watch/{tmdb}/{season}/{episode}"
+ },
+ "bowdtv.com": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/serie/{tmdb}"
+ },
+ "kaizoku.site": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/show/{tmdb}",
+  "episode": "/watch/show/{tmdb}?s={season}&ep={episode}",
+  "anime": "/watch/anime/{anilist}?ep={episode}",
+  "stable": true
+ },
+ "driftly.live": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/title/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?s={season}&e={episode}"
+ },
+ "plyx.cc": {
+  "movie": "/title/movie/{tmdb}",
+  "tv": "/title/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?s={season}&e={episode}"
+ },
+ "vaultplayer.co.uk": {
+  "movie": "/?tmdb={tmdb}&type=movie",
+  "tv": "/?tmdb={tmdb}&type=tv"
+ },
+ "vidplay.to": {
+  "movie": "/movie/details?moviedbid={tmdb}",
+  "tv": "/series/details?moviedbid={tmdb}",
+  "episode": "/stream/embed?imdbid={imdb}&tmdbid={tmdb}&type=series&season={season}&episode={episode}"
+ },
+ "pflix.net": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}/watch?season={season}&episode={episode}"
+ },
+ "willowmovies.com": {
+  "movie": "/stream/movie/{tmdb}",
+  "tv": "/stream/tv/{tmdb}?s=1&e=1",
+  "episode": "/stream/tv/{tmdb}?s={season}&e={episode}"
+ },
+ "web.nxsha.app": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}"
+ },
+ "cinebros.net": {
+  "movie": "/title/movie/{tmdb}",
+  "tv": "/title/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?s={season}&e={episode}"
+ },
+ "smashystream.xyz": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}/watch?season={season}&episode={episode}",
+  "anime": "/anime/{anilist}/watch?episode={episode}"
+ },
+ "netplayz.icu": {
+  "movie": "/watch?type=movie&id={tmdb}",
+  "tv": "/watch?type=tv&id={tmdb}",
+  "episode": "/watch?type=tv&id={tmdb}&s={season}&e={episode}"
+ },
+ "vidbox.wtf": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}"
+ },
+ "popcornmovies.st": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?s={season}&e={episode}",
+  "cloudflare": true
+ },
+ "svstream.cc": {
+  "movie": "/#/m/{tmdb}",
+  "tv": "/#/t/{tmdb}"
+ },
+ "taroflix.net": {
+  "movie": "/watch/{tmdb}?media_type=movie",
+  "tv": "/watch/{tmdb}?media_type=tv",
+  "episode": "/watch/{tmdb}?media_type=tv&se={season}&ep={episode}",
+  "stable": true
+ },
+ "reelix.ac": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}",
+  "stable": true
+ },
+ "sleepy.lat": {
+  "movie": "/movie/{tmdb}/watch",
+  "tv": "/show/{tmdb}",
+  "episode": "/show/{tmdb}/watch/s{season}e{episode}",
+  "stable": true
+ },
+ "freekz.to": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/details/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}"
+ }
+}

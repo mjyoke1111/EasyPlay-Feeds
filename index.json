@@ -1,0 +1,38 @@
+{
+  "name": "Easy Play index",
+  "sources": [
+    {
+      "id": "sites",
+      "name": "Streaming sites",
+      "description": "Streaming sites by category and language, built directly from FMHY with live liveness checks every 12 hours",
+      "type": "sites",
+      "url": "https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/sites.json",
+      "default": true
+    },
+    {
+      "id": "iptv-org",
+      "name": "Free TV channels",
+      "description": "Public channels from iptv-org, by category, country and language",
+      "type": "playlist",
+      "url": "https://iptv-org.github.io/iptv/index.m3u",
+      "languages": "https://iptv-org.github.io/iptv/index.language.m3u",
+      "default": true
+    },
+    {
+      "id": "events",
+      "name": "Sports events",
+      "description": "Live and upcoming sports events built from Matchora and CricHD every 30 minutes",
+      "type": "events",
+      "url": "https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/events.json",
+      "default": true
+    },
+    {
+      "id": "title-links",
+      "name": "Title links",
+      "description": "Opens a movie, series or episode directly on supported sites",
+      "type": "deeplinks",
+      "url": "https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/deeplinks.json",
+      "default": true
+    }
+  ]
+}
