@@ -43,11 +43,13 @@ jobs:
           github.event.schedule == '15 */12 * * *'
         run: node scripts/feeds/sites.mjs feeds/sites.json --probe
 
-      - name: Refresh regional language lists (keyless)
+      - name: Refresh regional language lists and studio brand collections (keyless)
         if: >-
           github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'languages') ||
           github.event.schedule == '30 3 * * *'
-        run: node scripts/feeds/languages.mjs
+        run: |
+          node scripts/feeds/languages.mjs
+          node scripts/feeds/brands.mjs
 
       - name: Validate generated JSON feeds
         run: |

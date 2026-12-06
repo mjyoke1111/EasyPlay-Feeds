@@ -10,7 +10,8 @@ Standalone, automated, **100% keyless** feed generators and JSON index repositor
 | **Streaming Sites** | `https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/sites.json` | Every 12 hours (FMHY + live liveness probe) |
 | **Sports Events** | `https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/events.json` | Every 30 minutes (Matchora + CricHD) |
 | **Title Deeplinks** | `https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/deeplinks.json` | Maintained JSON map |
-| **Regional Languages** | `https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/languages/<Language>.json` | Daily at 03:30 UTC |
+| **Brand Collections** | `https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/collections.json` | Daily at 03:30 UTC (100% keyless) |
+| **Regional Languages** | `https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/languages/<Language>.json` | Daily at 03:30 UTC (23 languages, keyless) |
 
 ## Usage in Easy Play
 
@@ -22,6 +23,7 @@ Open **Settings → Sources** in Easy Play and click **Add this index** (or past
 node scripts/feeds/sites.mjs feeds/sites.json --probe
 node scripts/feeds/events.mjs feeds/events.json
 node scripts/feeds/languages.mjs
+node scripts/feeds/brands.mjs
 ```
 
 ## License
