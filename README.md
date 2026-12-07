@@ -1,6 +1,6 @@
-# Easy Play Feeds
+# easyPLAY Feeds
 
-Standalone, automated, **100% keyless** feed generators and JSON index repository for **Easy Play** — segregated cleanly from the Easy Play application repositories.
+Standalone, automated, **100% keyless** feed generators and JSON index repository for [**easyPLAY**](https://mjyoke1111.github.io/EasyPlay/) — segregated cleanly from the easyPLAY application repositories.
 
 ## Raw Feed Endpoints
 
@@ -13,9 +13,14 @@ Standalone, automated, **100% keyless** feed generators and JSON index repositor
 | **Brand Collections** | `https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/collections.json` | Daily at 03:30 UTC (100% keyless) |
 | **Regional Languages** | `https://raw.githubusercontent.com/mjyoke1111/EasyPlay-Feeds/main/feeds/languages/<Language>.json` | Daily at 03:30 UTC (23 languages, keyless) |
 
-## Usage in Easy Play
+## Usage in easyPLAY
 
-Open **Settings → Sources** in Easy Play and click **Add this index** (or paste the Index URL above into **Add an index by link**).
+Open [easyPLAY](https://mjyoke1111.github.io/EasyPlay/) → **Settings → Sources** and click **Add this index** (or paste the Index URL above into **Add an index by link**).
+
+## Reliability & CI Validation
+
+- **Resilient fetchers (`EasyPlay-feeds/3.3`)**: Exponential backoff retries on transient HTTP/network errors, bounded concurrency for regional language & brand metadata hydration, strict title/year/genre/runtime verification against Cinemeta & TMDB metadata (zero fan-film/parody pollution), stale shard pruning, and crash-safe atomic writes (`.tmp` + rename) so existing feeds are never corrupted on partial failures.
+- **Automated schema & parity verification**: Both `feeds-refresh.yml` (with `all`, `sites`, `events`, `languages`, and `brands` dispatch modes) and push/PR `validate.yml` verify script syntax (`node --check`), JSON structure, `brands.json` / `collections.json` / `brands/*/*.json` group coverage & pollution guards, `extra.json`, non-empty `languages/*.json` movie & series catalogs, URL schemes, and exact `index.json` === `feeds/index.json` parity.
 
 ## Local Commands
 

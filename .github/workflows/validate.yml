@@ -1,0 +1,231 @@
+name: Validate easyPLAY Feeds
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: feeds-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Syntax, Schema & index.json Parity Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check feed script syntax
+        run: node --check scripts/feeds/*.mjs
+
+      - name: Validate JSON schemas & root/feeds index.json parity
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+
+            const rootIndexRaw = fs.readFileSync("index.json", "utf8");
+            const feedsIndexRaw = fs.readFileSync("feeds/index.json", "utf8");
+            if (rootIndexRaw !== feedsIndexRaw) {
+              throw new Error("Root index.json does not match feeds/index.json");
+            }
+
+            const indexObj = JSON.parse(feedsIndexRaw);
+            if (typeof indexObj.name !== "string" || !Array.isArray(indexObj.sources) || indexObj.sources.length === 0) {
+              throw new Error("feeds/index.json missing name or sources array");
+            }
+            for (const src of indexObj.sources) {
+              if (!src.id || !src.type || !/^https?:\/\//i.test(String(src.url || ""))) {
+                throw new Error("Invalid source entry in feeds/index.json: " + JSON.stringify(src));
+              }
+            }
+
+            let jsonCount = 0;
+            const walk = (dir) => {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full);
+                else if (entry.name.endsWith(".json")) {
+                  const raw = fs.readFileSync(full, "utf8").trim();
+                  if (!raw) throw new Error("Empty JSON file: " + full);
+                  const parsed = JSON.parse(raw);
+                  if (!parsed || typeof parsed !== "object") {
+                    throw new Error("Invalid JSON object in " + full);
+                  }
+                  jsonCount += 1;
+                }
+              }
+            };
+            walk("feeds");
+
+            const sites = JSON.parse(fs.readFileSync("feeds/sites.json", "utf8"));
+            if (!sites.rows || typeof sites.rows !== "object") throw new Error("sites.json missing rows");
+            if (typeof sites.updated !== "number" || sites.updated <= 0) throw new Error("sites.json missing updated timestamp");
+            const uniqSites = new Set(Object.values(sites.rows).flat().map((s) => s && s.url).filter(Boolean)).size;
+            if (uniqSites < 50) throw new Error("sites.json has fewer than 50 unique sites: " + uniqSites);
+
+            const extra = JSON.parse(fs.readFileSync("feeds/extra.json", "utf8"));
+            if (!extra || typeof extra !== "object" || Array.isArray(extra)) throw new Error("feeds/extra.json must be an object");
+            if (extra.remove !== undefined && (!Array.isArray(extra.remove) || extra.remove.some((h) => typeof h !== "string" || !h.trim()))) {
+              throw new Error("feeds/extra.json invalid remove list");
+            }
+            if (extra.rows !== undefined) {
+              if (!extra.rows || typeof extra.rows !== "object" || Array.isArray(extra.rows)) {
+                throw new Error("feeds/extra.json invalid rows map");
+              }
+              for (const [rowName, list] of Object.entries(extra.rows)) {
+                if (!Array.isArray(list)) throw new Error("feeds/extra.json row not an array: " + rowName);
+                for (const item of list) {
+                  if (!item || !item.name || !/^https?:\/\//i.test(String(item.url || ""))) {
+                    throw new Error("feeds/extra.json invalid site entry in " + rowName);
+                  }
+                }
+              }
+            }
+
+            const events = JSON.parse(fs.readFileSync("feeds/events.json", "utf8"));
+            if (!Array.isArray(events.events)) throw new Error("events.json missing events array");
+            if (typeof events.updated !== "number" || events.updated <= 0) throw new Error("events.json missing updated timestamp");
+
+            const deeplinks = JSON.parse(fs.readFileSync("feeds/deeplinks.json", "utf8"));
+            if (!deeplinks || typeof deeplinks !== "object" || Object.keys(deeplinks).length === 0) {
+              throw new Error("deeplinks.json invalid or empty");
+            }
+
+            const POLLUTION_RE = /\b(fan[\s-]?film|fan[\s-]?made|parody|abridged|plush|commercial|untitled|behind the scenes|making of|sing-along|live on stage|staged reading|on the set|serving up|symphonique|world premiere|analyse et|commentaires|honest trailers|pitch meeting|cinema sins|anime)\b/i;
+
+            const brandsSpec = JSON.parse(fs.readFileSync("feeds/brands.json", "utf8"));
+            if (!brandsSpec.platforms || typeof brandsSpec.platforms !== "object") {
+              throw new Error("feeds/brands.json missing platforms");
+            }
+            const specBrands = new Map();
+            for (const [platId, platObj] of Object.entries(brandsSpec.platforms)) {
+              const list = Array.isArray(platObj) ? platObj : (platObj && platObj.brands) || [];
+              if (!list.length) throw new Error("feeds/brands.json empty platform: " + platId);
+              for (const b of list) {
+                if (!b || !b.id || !b.name || !Array.isArray(b.queries) || !b.queries.length) {
+                  throw new Error("feeds/brands.json invalid brand definition: " + JSON.stringify(b));
+                }
+                specBrands.set(b.id, { platId, spec: b });
+              }
+            }
+
+            const colls = JSON.parse(fs.readFileSync("feeds/collections.json", "utf8"));
+            if (!colls.platforms || typeof colls.platforms !== "object") throw new Error("collections.json missing platforms");
+            if (typeof colls.updated !== "number" || colls.updated <= 0) throw new Error("collections.json missing updated timestamp");
+
+            const validateBrandItem = (item, ctx) => {
+              if (!item || typeof item !== "object") throw new Error("Invalid item in " + ctx);
+              if (!/^tt\d+$/.test(String(item.id || ""))) throw new Error("Invalid IMDb id in " + ctx + ": " + item.id);
+              if (item.type !== "movie" && item.type !== "series") throw new Error("Invalid type in " + ctx + ": " + item.type);
+              if (!item.name || typeof item.name !== "string" || !item.name.trim()) throw new Error("Missing name in " + ctx);
+              if (POLLUTION_RE.test(item.name)) throw new Error("Polluted title in " + ctx + ": " + item.name);
+              if (!/^\d{4}$/.test(String(item.year || ""))) throw new Error("Invalid/empty year in " + ctx + " (" + item.name + "): " + item.year);
+              if (!/^https?:\/\//i.test(String(item.poster || ""))) throw new Error("Invalid poster URL in " + ctx + " (" + item.name + ")");
+            };
+
+            let totalBrandTitles = 0;
+            let ratedBrandTitles = 0;
+            const seenBrands = new Set();
+            for (const [platId, platObj] of Object.entries(colls.platforms)) {
+              const list = Array.isArray(platObj) ? platObj : (platObj && platObj.brands) || [];
+              for (const b of list) {
+                seenBrands.add(b.id);
+                if (!Array.isArray(b.titles) || b.titles.length === 0) {
+                  throw new Error("collections.json empty brand: " + platId + "/" + b.id);
+                }
+                for (const t of b.titles) {
+                  validateBrandItem(t, "collections.json:" + b.id);
+                  totalBrandTitles += 1;
+                  if (t.rating && /^\d+(?:\.\d+)?$/.test(String(t.rating))) ratedBrandTitles += 1;
+                }
+                const expected = specBrands.get(b.id);
+                if (expected && Array.isArray(expected.spec.groups)) {
+                  const actualGroupIds = new Set((b.groups || []).map((g) => g.id));
+                  for (const g of expected.spec.groups) {
+                    if (!actualGroupIds.has(g.id)) {
+                      throw new Error("collections.json brand " + b.id + " missing defined group: " + g.id);
+                    }
+                    if (!b.titles.some((t) => Array.isArray(t.tags) && t.tags.includes(g.id))) {
+                      throw new Error("collections.json brand " + b.id + " has 0 titles tagged for group: " + g.id);
+                    }
+                  }
+                }
+              }
+            }
+            for (const bid of specBrands.keys()) {
+              if (!seenBrands.has(bid)) throw new Error("collections.json missing brand from brands.json: " + bid);
+            }
+            if (totalBrandTitles === 0 || ratedBrandTitles / totalBrandTitles < 0.9) {
+              throw new Error("collections.json rating coverage too low: " + ratedBrandTitles + "/" + totalBrandTitles);
+            }
+
+            let brandShardCount = 0;
+            for (const bid of specBrands.keys()) {
+              const bdir = path.join("feeds/brands", bid);
+              if (!fs.existsSync(bdir)) throw new Error("Missing brand shard dir: " + bdir);
+              const shards = fs.readdirSync(bdir).filter((f) => f.endsWith(".json"));
+              if (shards.length === 0) throw new Error("Empty brand shard dir: " + bdir);
+              for (const sf of shards) {
+                const sPath = path.join(bdir, sf);
+                const arr = JSON.parse(fs.readFileSync(sPath, "utf8"));
+                if (!Array.isArray(arr) || arr.length === 0) {
+                  throw new Error("Brand shard must be a non-empty array: " + sPath);
+                }
+                for (const item of arr) validateBrandItem(item, sPath);
+                brandShardCount += 1;
+              }
+            }
+
+            const langFiles = fs.readdirSync("feeds/languages").filter((f) => f.endsWith(".json"));
+            if (langFiles.length < 15) throw new Error("Too few language feeds: " + langFiles.length);
+            for (const lf of langFiles) {
+              const langPath = path.join("feeds/languages", lf);
+              const langData = JSON.parse(fs.readFileSync(langPath, "utf8"));
+              if (typeof langData.updated !== "number" || langData.updated <= 0) {
+                throw new Error("Language feed missing updated timestamp: " + lf);
+              }
+              if (!langData.movie || !langData.series) {
+                throw new Error("Language feed missing movie/series keys: " + lf);
+              }
+              for (const kind of ["movie", "series"]) {
+                const bucket = langData[kind];
+                if (!Array.isArray(bucket.new) || !Array.isArray(bucket.popular)) {
+                  throw new Error("Language feed " + lf + " " + kind + " missing new/popular arrays");
+                }
+                if (kind === "movie" && (bucket.new.length === 0 || bucket.popular.length === 0)) {
+                  throw new Error("Language feed " + lf + " has empty movie arrays");
+                }
+                if (kind === "series" && (bucket.new.length === 0 || bucket.popular.length === 0)) {
+                  throw new Error("Language feed " + lf + " has empty series arrays");
+                }
+                for (const sub of ["new", "popular"]) {
+                  for (const item of bucket[sub]) {
+                    if (!/^tt\d+$/.test(String(item.id || ""))) throw new Error("Invalid IMDb id in " + lf + " " + kind + "." + sub);
+                    if (!item.name || !/^\d{4}$/.test(String(item.year || ""))) throw new Error("Invalid name/year in " + lf + " " + kind + "." + sub);
+                    if (!item.released || !/^\d{4}(?:-\d{2}-\d{2})?$/.test(String(item.released))) {
+                      throw new Error("Invalid/missing released in " + lf + " " + kind + "." + sub + ": " + item.released);
+                    }
+                    if (!/^https?:\/\//i.test(String(item.poster || ""))) throw new Error("Invalid poster in " + lf + " " + kind + "." + sub);
+                  }
+                }
+              }
+            }
+
+            console.log(
+              "PASS: validated " + jsonCount + " JSON feeds, " + uniqSites + " unique sites, " +
+              events.events.length + " events, " + totalBrandTitles + " brand titles (" + ratedBrandTitles + " rated, " +
+              brandShardCount + " shards), " + langFiles.length + " languages, extra.json, brands.json, and index.json parity."
+            );
+          '

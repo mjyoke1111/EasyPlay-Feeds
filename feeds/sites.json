@@ -1,5 +1,5 @@
 {
- "updated": 1796630887,
+ "updated": 1796667217,
  "rows": {
   "movies": [
    {
@@ -10,8 +10,7 @@
     "group": "",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Cinejoy",
@@ -44,8 +43,7 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Vumeto",
@@ -60,8 +58,7 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "7Movies",
@@ -182,8 +179,7 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Vivarium",
@@ -201,8 +197,7 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Sleepy",
@@ -241,12 +236,23 @@
     "name": "Flixer",
     "url": "https://flixer.gd",
     "mirrors": [
-     "https://flixer.cx/",
      "https://hexa.su/"
     ],
     "tags": [
      "1080p",
      "Ad-Toggle"
+    ],
+    "group": "Stream Aggregators",
+    "pick": true,
+    "index": false
+   },
+   {
+    "name": "Nexa",
+    "url": "https://nexa.mov/",
+    "mirrors": [],
+    "tags": [
+     "4K",
+     "Popup + Redirect Free"
     ],
     "group": "Stream Aggregators",
     "pick": true,
@@ -349,7 +355,7 @@
     "tags": [
      "4K",
      "Dual Audio",
-     "Pop up + Redirect Free"
+     "Ad-Toggle"
     ],
     "group": "Dedicated-Server",
     "pick": true,
@@ -817,6 +823,20 @@
     "index": false
    },
    {
+    "name": "Daoban",
+    "url": "https://daoban.lol/",
+    "mirrors": [],
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subtitles",
+     "Popup + Redirect Free"
+    ],
+    "group": "Stream Aggregators",
+    "pick": false,
+    "index": false
+   },
+   {
     "name": "Cinema (BZ)",
     "url": "https://cinema.army/",
     "mirrors": [],
@@ -852,20 +872,6 @@
      "4K",
      "Dual Audio",
      "Ad-Toggle"
-    ],
-    "group": "Stream Aggregators",
-    "pick": false,
-    "index": false
-   },
-   {
-    "name": "Daoban",
-    "url": "https://daoban.lol/",
-    "mirrors": [],
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subtitles",
-     "Popup + Redirect Free"
     ],
     "group": "Stream Aggregators",
     "pick": false,
@@ -912,18 +918,6 @@
     "index": false
    },
    {
-    "name": "Nexa",
-    "url": "https://nexa.mov/",
-    "mirrors": [],
-    "tags": [
-     "4K",
-     "Popup + Redirect Free"
-    ],
-    "group": "Stream Aggregators",
-    "pick": false,
-    "index": false
-   },
-   {
     "name": "4Movie",
     "url": "https://4movie.in/",
     "mirrors": [],
@@ -951,11 +945,9 @@
     "index": false
    },
    {
-    "name": "Freekz",
-    "url": "https://freekz.to/",
-    "mirrors": [
-     "https://zxcstream.com/"
-    ],
+    "name": "ZXCSTREAM",
+    "url": "https://zxcstream.com/",
+    "mirrors": [],
     "tags": [
      "4K",
      "External Subs",
@@ -3250,8 +3242,7 @@
     "group": "",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Cinejoy",
@@ -3284,8 +3275,7 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Vumeto",
@@ -3300,8 +3290,7 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "7Movies",
@@ -3422,8 +3411,7 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Vivarium",
@@ -3441,8 +3429,7 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Sleepy",
@@ -3481,12 +3468,23 @@
     "name": "Flixer",
     "url": "https://flixer.gd",
     "mirrors": [
-     "https://flixer.cx/",
      "https://hexa.su/"
     ],
     "tags": [
      "1080p",
      "Ad-Toggle"
+    ],
+    "group": "Stream Aggregators",
+    "pick": true,
+    "index": false
+   },
+   {
+    "name": "Nexa",
+    "url": "https://nexa.mov/",
+    "mirrors": [],
+    "tags": [
+     "4K",
+     "Popup + Redirect Free"
     ],
     "group": "Stream Aggregators",
     "pick": true,
@@ -3589,7 +3587,7 @@
     "tags": [
      "4K",
      "Dual Audio",
-     "Pop up + Redirect Free"
+     "Ad-Toggle"
     ],
     "group": "Dedicated-Server",
     "pick": true,
@@ -4060,6 +4058,20 @@
     "index": false
    },
    {
+    "name": "Daoban",
+    "url": "https://daoban.lol/",
+    "mirrors": [],
+    "tags": [
+     "4K",
+     "Dual Audio",
+     "External Subtitles",
+     "Popup + Redirect Free"
+    ],
+    "group": "Stream Aggregators",
+    "pick": false,
+    "index": false
+   },
+   {
     "name": "Cinema (BZ)",
     "url": "https://cinema.army/",
     "mirrors": [],
@@ -4095,20 +4107,6 @@
      "4K",
      "Dual Audio",
      "Ad-Toggle"
-    ],
-    "group": "Stream Aggregators",
-    "pick": false,
-    "index": false
-   },
-   {
-    "name": "Daoban",
-    "url": "https://daoban.lol/",
-    "mirrors": [],
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subtitles",
-     "Popup + Redirect Free"
     ],
     "group": "Stream Aggregators",
     "pick": false,
@@ -4155,18 +4153,6 @@
     "index": false
    },
    {
-    "name": "Nexa",
-    "url": "https://nexa.mov/",
-    "mirrors": [],
-    "tags": [
-     "4K",
-     "Popup + Redirect Free"
-    ],
-    "group": "Stream Aggregators",
-    "pick": false,
-    "index": false
-   },
-   {
     "name": "4Movie",
     "url": "https://4movie.in/",
     "mirrors": [],
@@ -4194,11 +4180,9 @@
     "index": false
    },
    {
-    "name": "Freekz",
-    "url": "https://freekz.to/",
-    "mirrors": [
-     "https://zxcstream.com/"
-    ],
+    "name": "ZXCSTREAM",
+    "url": "https://zxcstream.com/",
+    "mirrors": [],
     "tags": [
      "4K",
      "External Subs",
@@ -6726,23 +6710,6 @@
   ],
   "sports": [
    {
-    "name": "NTV",
-    "url": "https://ntv.st/",
-    "mirrors": [
-     "https://ntvs.cx/"
-    ],
-    "tags": [
-     "TV",
-     "Sports",
-     "Aggregator"
-    ],
-    "group": "Live TV",
-    "pick": true,
-    "index": false,
-    "health": "ok",
-    "stable": true
-   },
-   {
     "name": "StreamSports99",
     "url": "https://streamsports99.is/live-tv",
     "mirrors": [],
@@ -6783,8 +6750,7 @@
     "group": "Live TV",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Famelack",
@@ -6880,8 +6846,7 @@
     "group": "Live Sports",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "SportsBite",
@@ -6891,8 +6856,7 @@
     "group": "Live Sports",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Footballia",
@@ -6906,22 +6870,7 @@
     "group": "Sports Replays",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
-   },
-   {
-    "name": "Watch-Wrestling.eu",
-    "url": "https://watch-wrestling.eu/",
-    "mirrors": [],
-    "tags": [
-     "MMA",
-     "Wrestling Replays"
-    ],
-    "group": "Sports Replays",
-    "pick": true,
-    "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "1Max",
@@ -6968,9 +6917,7 @@
     ],
     "group": "Live TV",
     "pick": false,
-    "index": false,
-    "health": "ok",
-    "stable": true
+    "index": false
    },
    {
     "name": "Live24",
@@ -7137,15 +7084,6 @@
     "index": false
    },
    {
-    "name": "sports4u",
-    "url": "https://sports4u.st/",
-    "mirrors": [],
-    "tags": [],
-    "group": "Live Sports",
-    "pick": false,
-    "index": false
-   },
-   {
     "name": "Matchora",
     "url": "https://matchora.st/",
     "mirrors": [],
@@ -7192,6 +7130,15 @@
     "mirrors": [
      "https://cinevid.link/"
     ],
+    "tags": [],
+    "group": "Live Sports",
+    "pick": false,
+    "index": false
+   },
+   {
+    "name": "offside(st)",
+    "url": "https://offside.st/",
+    "mirrors": [],
     "tags": [],
     "group": "Live Sports",
     "pick": false,
@@ -7250,15 +7197,6 @@
    {
     "name": "LiveTV",
     "url": "https://livetv.sx/enx/",
-    "mirrors": [],
-    "tags": [],
-    "group": "Live Sports",
-    "pick": false,
-    "index": false
-   },
-   {
-    "name": "offside(st)",
-    "url": "https://offside.st/",
     "mirrors": [],
     "tags": [],
     "group": "Live Sports",
@@ -8081,6 +8019,45 @@
     "pick": false,
     "index": false,
     "health": "challenged"
+   },
+   {
+    "name": "NTV",
+    "url": "https://ntv.st/",
+    "mirrors": [
+     "https://ntvs.cx/"
+    ],
+    "tags": [
+     "TV",
+     "Sports",
+     "Aggregator"
+    ],
+    "group": "Live TV",
+    "pick": true,
+    "index": false,
+    "health": "dead"
+   },
+   {
+    "name": "sports4u",
+    "url": "https://sports4u.st/",
+    "mirrors": [],
+    "tags": [],
+    "group": "Live Sports",
+    "pick": true,
+    "index": false,
+    "health": "dead"
+   },
+   {
+    "name": "Watch-Wrestling.eu",
+    "url": "https://watch-wrestling.eu/",
+    "mirrors": [],
+    "tags": [
+     "MMA",
+     "Wrestling Replays"
+    ],
+    "group": "Sports Replays",
+    "pick": true,
+    "index": false,
+    "health": "dead"
    }
   ],
   "anime": [
@@ -8096,8 +8073,7 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "KotoPlay",
@@ -8180,8 +8156,7 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "AniLight",
@@ -8195,8 +8170,7 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "NekoWatch",
@@ -8257,8 +8231,7 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "WeebTube",
@@ -8274,8 +8247,7 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "JustAnime",
@@ -8363,22 +8335,6 @@
     "name": "animeY",
     "url": "https://animey.to/",
     "mirrors": [],
-    "tags": [
-     "Sub",
-     "Dub",
-     "Auto-Next"
-    ],
-    "group": "Anime Streaming",
-    "pick": false,
-    "index": false
-   },
-   {
-    "name": "Aniwave",
-    "url": "https://aniwaves.tv/",
-    "mirrors": [
-     "https://hianimes.ru/",
-     "https://123animehub.cc/"
-    ],
     "tags": [
      "Sub",
      "Dub",
@@ -8998,9 +8954,9 @@
    },
    {
     "name": "Miruro",
-    "url": "https://miruro.cx",
+    "url": "https://miruro.to",
     "mirrors": [
-     "https://miruro.to/",
+     "https://miruro.cx/",
      "https://anivault.moe/"
     ],
     "tags": [
@@ -9085,23 +9041,6 @@
   ],
   "live": [
    {
-    "name": "NTV",
-    "url": "https://ntv.st/",
-    "mirrors": [
-     "https://ntvs.cx/"
-    ],
-    "tags": [
-     "TV",
-     "Sports",
-     "Aggregator"
-    ],
-    "group": "Live TV",
-    "pick": true,
-    "index": false,
-    "health": "ok",
-    "stable": true
-   },
-   {
     "name": "StreamSports99",
     "url": "https://streamsports99.is/live-tv",
     "mirrors": [],
@@ -9142,8 +9081,7 @@
     "group": "Live TV",
     "pick": true,
     "index": false,
-    "health": "ok",
-    "stable": true
+    "health": "ok"
    },
    {
     "name": "Famelack",
@@ -9172,25 +9110,6 @@
     ],
     "group": "Live TV",
     "pick": true,
-    "index": false,
-    "health": "ok",
-    "stable": true
-   },
-   {
-    "name": "kool.to",
-    "url": "https://kool.ws/",
-    "mirrors": [
-     "https://huhu.to/",
-     "https://vavoo.to/",
-     "https://oha.to/"
-    ],
-    "tags": [
-     "TV",
-     "Sports",
-     "European"
-    ],
-    "group": "Live TV",
-    "pick": false,
     "index": false,
     "health": "ok",
     "stable": true
@@ -9239,6 +9158,23 @@
     "tags": [
      "Live TV Listings",
      "TV Schedule"
+    ],
+    "group": "Live TV",
+    "pick": false,
+    "index": false
+   },
+   {
+    "name": "kool.to",
+    "url": "https://kool.ws/",
+    "mirrors": [
+     "https://huhu.to/",
+     "https://vavoo.to/",
+     "https://oha.to/"
+    ],
+    "tags": [
+     "TV",
+     "Sports",
+     "European"
     ],
     "group": "Live TV",
     "pick": false,
@@ -9525,6 +9461,22 @@
     "pick": false,
     "index": false,
     "health": "challenged"
+   },
+   {
+    "name": "NTV",
+    "url": "https://ntv.st/",
+    "mirrors": [
+     "https://ntvs.cx/"
+    ],
+    "tags": [
+     "TV",
+     "Sports",
+     "Aggregator"
+    ],
+    "group": "Live TV",
+    "pick": true,
+    "index": false,
+    "health": "dead"
    }
   ],
   "more": [
@@ -11686,8 +11638,7 @@
     "tags": [
      "Movies",
      "TV",
-     "Anime",
-     "Requires Sign-Up"
+     "Anime"
     ],
     "group": "German",
     "pick": false,
@@ -12684,6 +12635,17 @@
    {
     "name": "Anixo",
     "url": "https://anixohindi.cc/",
+    "mirrors": [],
+    "tags": [
+     "Anime"
+    ],
+    "group": "Indian Languages",
+    "pick": false,
+    "index": false
+   },
+   {
+    "name": "AniDisk",
+    "url": "https://anidisk.org/",
     "mirrors": [],
     "tags": [
      "Anime"
@@ -16214,18 +16176,6 @@
     "index": false
    },
    {
-    "name": "Jet Film izle",
-    "url": "https://jetfilmizle.app/",
-    "mirrors": [],
-    "tags": [
-     "Movies",
-     "Requires VPN"
-    ],
-    "group": "Turkish",
-    "pick": false,
-    "index": false
-   },
-   {
     "name": "Turkish123",
     "url": "https://turkish123.wtf/",
     "mirrors": [
@@ -16538,7 +16488,8 @@
      "Anime",
      "Chinese Animation",
      "Sub",
-     "1080p"
+     "1080p",
+     "Geoblocked"
     ],
     "group": "Vietnamese",
     "pick": false,

@@ -1,19 +1,26 @@
-name: Refresh Easy Play Feeds
+name: Refresh easyPLAY Feeds
 
 on:
   schedule:
-    # Live sports schedule weekly (Mondays) (keyless)
+    # Live sports schedule weekly (Mondays, keyless)
     - cron: '0 3 * * 1'
-    # Streaming sites from FMHY + live HTTP health probe weekly (Tuesdays) (keyless)
+    # Streaming sites from FMHY + live HTTP health probe weekly (Tuesdays, keyless)
     - cron: '15 3 * * 2'
-    # Regional language rankings weekly (Wednesdays, 03:30 UTC) (100% keyless)
+    # Regional language rankings & studio collections weekly (Wednesdays, 03:30 UTC, 100% keyless)
     - cron: '30 3 * * 3'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Which feeds to refresh (all, sites, events, languages)'
+        description: 'Which feeds to refresh (all, sites, events, languages, brands)'
         required: false
         default: 'all'
+        type: choice
+        options:
+          - all
+          - sites
+          - events
+          - languages
+          - brands
 
 permissions:
   contents: write
@@ -24,7 +31,9 @@ concurrency:
 
 jobs:
   refresh:
+    name: Refresh & Validate Feeds
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,19 +52,33 @@ jobs:
           github.event.schedule == '15 3 * * 2'
         run: node scripts/feeds/sites.mjs feeds/sites.json --probe
 
-      - name: Refresh regional language lists and studio brand collections (keyless)
+      - name: Refresh regional language lists (keyless)
         if: >-
           github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'languages') ||
           github.event.schedule == '30 3 * * 3'
-        run: |
-          node scripts/feeds/languages.mjs
-          node scripts/feeds/brands.mjs
+        run: node scripts/feeds/languages.mjs
 
-      - name: Validate generated JSON feeds
+      - name: Refresh studio & brand collections (keyless)
+        if: >-
+          github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'brands') ||
+          github.event.schedule == '30 3 * * 3'
+        run: node scripts/feeds/brands.mjs
+
+      - name: Sync root index.json & validate all JSON feeds
         run: |
+          cp feeds/index.json index.json
           node -e '
             const fs = require("node:fs");
             const path = require("node:path");
+            const rootIndexRaw = fs.readFileSync("index.json", "utf8");
+            const feedsIndexRaw = fs.readFileSync("feeds/index.json", "utf8");
+            if (rootIndexRaw !== feedsIndexRaw) {
+              throw new Error("index.json and feeds/index.json diverged");
+            }
+            const indexObj = JSON.parse(feedsIndexRaw);
+            if (!indexObj.name || !Array.isArray(indexObj.sources) || indexObj.sources.length < 3) {
+              throw new Error("feeds/index.json missing valid sources");
+            }
             const walk = (dir) => {
               for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
                 const full = path.join(dir, entry.name);
@@ -71,14 +94,22 @@ jobs:
               }
             };
             walk("feeds");
-            console.log("All JSON feeds validated");
+            const sites = JSON.parse(fs.readFileSync("feeds/sites.json", "utf8"));
+            if (!sites.rows || typeof sites.rows !== "object") throw new Error("sites.json missing rows");
+            const uniq = new Set(Object.values(sites.rows).flat().map((s) => s && s.url).filter(Boolean)).size;
+            if (uniq < 50) throw new Error("sites.json fell below minimum 50 sites: " + uniq);
+            const events = JSON.parse(fs.readFileSync("feeds/events.json", "utf8"));
+            if (!Array.isArray(events.events)) throw new Error("events.json missing events array");
+            const colls = JSON.parse(fs.readFileSync("feeds/collections.json", "utf8"));
+            if (!colls.platforms || typeof colls.platforms !== "object") throw new Error("collections.json missing platforms");
+            console.log("All JSON feeds validated (" + uniq + " unique sites, " + events.events.length + " events, index.json in sync)");
           '
 
       - name: Commit refreshed feeds if changed
         run: |
-          git config user.name "easyplay-bot[bot]"
-          git config user.email "easyplay-bot@users.noreply.github.com"
-          git add feeds/
+          git config user.name "mjyoke1111"
+          git config user.email "330227580+mjyoke1111@users.noreply.github.com"
+          git add feeds/ index.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(feeds): refresh generated sites, events & language catalogs"
             git pull --rebase origin "${GITHUB_REF_NAME:-main}"

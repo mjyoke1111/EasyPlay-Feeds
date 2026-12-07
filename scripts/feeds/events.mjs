@@ -1,11 +1,11 @@
 /**
- * Self-reliant Easy Play live sports events generator.
+ * Self-reliant easyPLAY live sports events generator.
  * Builds feeds/events.json directly from Matchora's public schedule API + CricHD.
  *
  * Usage:
  *   node scripts/feeds/events.mjs [out.json]
  */
-import { writeFileSync } from 'node:fs';
+import { renameSync, writeFileSync } from 'node:fs';
 import { setDefaultResultOrder } from 'node:dns';
 import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
@@ -171,13 +171,28 @@ function parseCricHdStreams(html) {
   return out;
 }
 
+function writeJsonAtomic(outPath, payload) {
+  const tmp = `${outPath}.tmp-${process.pid}`;
+  writeFileSync(tmp, payload);
+  renameSync(tmp, outPath);
+}
+
 async function fetchText(url) {
-  const r = await fetch(url, {
-    headers: { 'User-Agent': 'EasyPlay-feeds (https://github.com/mjyoke1111/EasyPlay)' },
-    signal: AbortSignal.timeout(25_000)
-  });
-  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-  return r.text();
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const r = await fetch(url, {
+        headers: { 'User-Agent': 'EasyPlay-feeds/3.2 (https://github.com/mjyoke1111/EasyPlay-Feeds)' },
+        signal: AbortSignal.timeout(25_000)
+      });
+      if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+      return await r.text();
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 2) await new Promise((res) => setTimeout(res, 600 * (attempt + 1)));
+    }
+  }
+  throw lastErr;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
@@ -187,11 +202,17 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     [
       fetchText(MATCHORA).then((t) => parseMatchora(JSON.parse(t), now)),
       fetchText(CRICHD).then(async (t) => {
+        const candidates = parseCricHdList(t);
         const list = [];
-        for (const e of parseCricHdList(t)) {
-          e.links = await fetchText(e.links[0].url).then(parseCricHdStreams, () => []);
-          if (e.links.length) list.push(e);
-        }
+        let cursor = 0;
+        const workers = Array.from({ length: Math.min(4, candidates.length) }, async () => {
+          while (cursor < candidates.length) {
+            const e = candidates[cursor++];
+            e.links = await fetchText(e.links[0].url).then(parseCricHdStreams, () => []);
+            if (e.links.length) list.push(e);
+          }
+        });
+        await Promise.all(workers);
         return list;
       })
     ].map((p) =>
@@ -206,6 +227,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.error(`only ${events.length} events found, keeping previous file`);
     process.exit(1);
   }
-  writeFileSync(out, JSON.stringify({ updated: now, favorites: FAVORITES, events }) + '\n');
+  writeJsonAtomic(out, JSON.stringify({ updated: now, favorites: FAVORITES, events }) + '\n');
   console.log(`${events.length} events (${lists.map((l) => l.length).join(' + ')}) -> ${out}`);
 }

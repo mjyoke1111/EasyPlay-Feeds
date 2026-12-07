@@ -1,5 +1,5 @@
 /**
- * Self-reliant Easy Play sites generator.
+ * Self-reliant easyPLAY sites generator.
  * Builds feeds/sites.json directly from FMHY public markdown lists + feeds/extra.json,
  * with optional parallel HTTP/Cloudflare health probing (--probe) so dead/challenged
  * domains are automatically demoted before users ever hit them.
@@ -7,7 +7,7 @@
  * Usage:
  *   node scripts/feeds/sites.mjs [out.json] [--probe]
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { setDefaultResultOrder } from 'node:dns';
 import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
@@ -271,11 +271,29 @@ async function annotateHealth(rows, maxHosts = 60, concurrency = 10) {
   return results;
 }
 
+function writeJsonAtomic(outPath, payload) {
+  const tmp = `${outPath}.tmp-${process.pid}`;
+  writeFileSync(tmp, payload);
+  renameSync(tmp, outPath);
+}
+
 async function fetchText(page, mustContain) {
-  const r = await fetch(`${LISTS}/${page}`, { signal: AbortSignal.timeout(20_000) });
-  const text = r.ok ? await r.text() : '';
-  if (!text.includes(mustContain)) throw new Error(`${page}: unexpected content (HTTP ${r.status})`);
-  return text;
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const r = await fetch(`${LISTS}/${page}`, {
+        headers: { 'user-agent': 'EasyPlay-feeds/3.2' },
+        signal: AbortSignal.timeout(20_000)
+      });
+      const text = r.ok ? await r.text() : '';
+      if (!text.includes(mustContain)) throw new Error(`${page}: unexpected content (HTTP ${r.status})`);
+      return text;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 2) await new Promise((res) => setTimeout(res, 750 * (attempt + 1)));
+    }
+  }
+  throw lastErr;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
@@ -300,6 +318,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.error(`only ${count} sites found, keeping previous file`);
     process.exit(1);
   }
-  writeFileSync(out, JSON.stringify({ updated: Math.floor(Date.now() / 1000), rows, languages }, null, 1) + '\n');
+  writeJsonAtomic(out, JSON.stringify({ updated: Math.floor(Date.now() / 1000), rows, languages }, null, 1) + '\n');
   console.log(`${out}: ${count} sites in rows, ${Object.keys(languages).length} languages`);
 }
