@@ -1,5 +1,5 @@
 {
- "updated": 1796667217,
+ "updated": 1796740385,
  "rows": {
   "movies": [
    {
@@ -10,7 +10,8 @@
     "group": "",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Cinejoy",
@@ -43,7 +44,8 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Vumeto",
@@ -58,13 +60,13 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "7Movies",
-    "url": "https://7movies.ws/",
+    "url": "https://7movies.mn/",
     "mirrors": [
-     "https://7movies.ac/",
      "https://7shows.st/"
     ],
     "tags": [
@@ -179,7 +181,8 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Vivarium",
@@ -197,7 +200,8 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Sleepy",
@@ -244,7 +248,9 @@
     ],
     "group": "Stream Aggregators",
     "pick": true,
-    "index": false
+    "index": false,
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Nexa",
@@ -266,7 +272,7 @@
      "https://redflix.ac/"
     ],
     "tags": [
-     "1080p",
+     "4K",
      "Dual Audio",
      "External Subs",
      "Ad-Toggle"
@@ -296,6 +302,19 @@
      "4K",
      "Dual Audio",
      "Popup + Redirect Free"
+    ],
+    "group": "Stream Aggregators",
+    "pick": true,
+    "index": false
+   },
+   {
+    "name": "BingeBang",
+    "url": "https://bingebang.sx/",
+    "mirrors": [],
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
     ],
     "group": "Stream Aggregators",
     "pick": true,
@@ -1274,7 +1293,7 @@
     "name": "NetPlay",
     "url": "https://netplayz.icu/",
     "mirrors": [
-     "https://cinelove.live/"
+     "https://cinelove.top/"
     ],
     "tags": [
      "1080p",
@@ -1315,17 +1334,6 @@
     "tags": [
      "1080p",
      "Dual Audio"
-    ],
-    "group": "Stream Aggregators",
-    "pick": false,
-    "index": false
-   },
-   {
-    "name": "All About Movies",
-    "url": "https://allaboutmovies.pages.dev/",
-    "mirrors": [],
-    "tags": [
-     "1080p"
     ],
     "group": "Stream Aggregators",
     "pick": false,
@@ -3078,25 +3086,6 @@
     "index": true
    },
    {
-    "name": "ArrowTV",
-    "url": "https://arrowtv.net/",
-    "mirrors": [
-     "https://arrowtv.st/",
-     "https://www.cinezo.st/",
-     "https://www.flikhub.net/"
-    ],
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ],
-    "group": "Stream Aggregators",
-    "pick": true,
-    "index": false,
-    "health": "challenged"
-   },
-   {
     "name": "PopcornMovies",
     "url": "https://popcornmovies.st/",
     "mirrors": [
@@ -3113,11 +3102,16 @@
     "health": "challenged"
    },
    {
-    "name": "BingeBang",
-    "url": "https://bingebang.sx/",
-    "mirrors": [],
+    "name": "ArrowTV",
+    "url": "https://arrowtv.net/",
+    "mirrors": [
+     "https://arrowtv.st/",
+     "https://www.cinezo.st/",
+     "https://www.flikhub.net/"
+    ],
     "tags": [
      "4K",
+     "Dual Audio",
      "External Subs",
      "Ad-Toggle"
     ],
@@ -3242,7 +3236,8 @@
     "group": "",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Cinejoy",
@@ -3275,7 +3270,8 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Vumeto",
@@ -3290,13 +3286,13 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "7Movies",
-    "url": "https://7movies.ws/",
+    "url": "https://7movies.mn/",
     "mirrors": [
-     "https://7movies.ac/",
      "https://7shows.st/"
     ],
     "tags": [
@@ -3411,7 +3407,8 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Vivarium",
@@ -3429,7 +3426,8 @@
     "group": "Stream Aggregators",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Sleepy",
@@ -3476,7 +3474,9 @@
     ],
     "group": "Stream Aggregators",
     "pick": true,
-    "index": false
+    "index": false,
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Nexa",
@@ -3498,7 +3498,7 @@
      "https://redflix.ac/"
     ],
     "tags": [
-     "1080p",
+     "4K",
      "Dual Audio",
      "External Subs",
      "Ad-Toggle"
@@ -3528,6 +3528,19 @@
      "4K",
      "Dual Audio",
      "Popup + Redirect Free"
+    ],
+    "group": "Stream Aggregators",
+    "pick": true,
+    "index": false
+   },
+   {
+    "name": "BingeBang",
+    "url": "https://bingebang.sx/",
+    "mirrors": [],
+    "tags": [
+     "4K",
+     "External Subs",
+     "Ad-Toggle"
     ],
     "group": "Stream Aggregators",
     "pick": true,
@@ -4509,7 +4522,7 @@
     "name": "NetPlay",
     "url": "https://netplayz.icu/",
     "mirrors": [
-     "https://cinelove.live/"
+     "https://cinelove.top/"
     ],
     "tags": [
      "1080p",
@@ -4550,17 +4563,6 @@
     "tags": [
      "1080p",
      "Dual Audio"
-    ],
-    "group": "Stream Aggregators",
-    "pick": false,
-    "index": false
-   },
-   {
-    "name": "All About Movies",
-    "url": "https://allaboutmovies.pages.dev/",
-    "mirrors": [],
-    "tags": [
-     "1080p"
     ],
     "group": "Stream Aggregators",
     "pick": false,
@@ -6553,25 +6555,6 @@
     "index": true
    },
    {
-    "name": "ArrowTV",
-    "url": "https://arrowtv.net/",
-    "mirrors": [
-     "https://arrowtv.st/",
-     "https://www.cinezo.st/",
-     "https://www.flikhub.net/"
-    ],
-    "tags": [
-     "4K",
-     "Dual Audio",
-     "External Subs",
-     "Ad-Toggle"
-    ],
-    "group": "Stream Aggregators",
-    "pick": true,
-    "index": false,
-    "health": "challenged"
-   },
-   {
     "name": "PopcornMovies",
     "url": "https://popcornmovies.st/",
     "mirrors": [
@@ -6588,11 +6571,16 @@
     "health": "challenged"
    },
    {
-    "name": "BingeBang",
-    "url": "https://bingebang.sx/",
-    "mirrors": [],
+    "name": "ArrowTV",
+    "url": "https://arrowtv.net/",
+    "mirrors": [
+     "https://arrowtv.st/",
+     "https://www.cinezo.st/",
+     "https://www.flikhub.net/"
+    ],
     "tags": [
      "4K",
+     "Dual Audio",
      "External Subs",
      "Ad-Toggle"
     ],
@@ -6710,6 +6698,22 @@
   ],
   "sports": [
    {
+    "name": "NTV",
+    "url": "https://ntv.st/",
+    "mirrors": [
+     "https://ntvs.cx/"
+    ],
+    "tags": [
+     "TV",
+     "Sports",
+     "Aggregator"
+    ],
+    "group": "Live TV",
+    "pick": true,
+    "index": false,
+    "health": "ok"
+   },
+   {
     "name": "StreamSports99",
     "url": "https://streamsports99.is/live-tv",
     "mirrors": [],
@@ -6750,7 +6754,8 @@
     "group": "Live TV",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Famelack",
@@ -6846,7 +6851,8 @@
     "group": "Live Sports",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "SportsBite",
@@ -6856,7 +6862,19 @@
     "group": "Live Sports",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
+   },
+   {
+    "name": "sports4u",
+    "url": "https://sports4u.st/",
+    "mirrors": [],
+    "tags": [],
+    "group": "Live Sports",
+    "pick": true,
+    "index": false,
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Footballia",
@@ -6870,7 +6888,22 @@
     "group": "Sports Replays",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
+   },
+   {
+    "name": "Watch-Wrestling.eu",
+    "url": "https://watch-wrestling.eu/",
+    "mirrors": [],
+    "tags": [
+     "MMA",
+     "Wrestling Replays"
+    ],
+    "group": "Sports Replays",
+    "pick": true,
+    "index": false,
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "1Max",
@@ -7270,15 +7303,6 @@
      "https://tap4sport.pw/",
      "http://tap4sport.link/"
     ],
-    "tags": [],
-    "group": "Live Sports",
-    "pick": false,
-    "index": false
-   },
-   {
-    "name": "CMVTV",
-    "url": "https://cmvwd.lovable.app/",
-    "mirrors": [],
     "tags": [],
     "group": "Live Sports",
     "pick": false,
@@ -7694,17 +7718,6 @@
     "index": false
    },
    {
-    "name": "FOOTReplays",
-    "url": "https://www.footreplays.com/",
-    "mirrors": [],
-    "tags": [
-     "Football Replays"
-    ],
-    "group": "Sports Replays",
-    "pick": false,
-    "index": false
-   },
-   {
     "name": "Time Soccer TV",
     "url": "https://timesoccertv.com/",
     "mirrors": [],
@@ -8019,45 +8032,6 @@
     "pick": false,
     "index": false,
     "health": "challenged"
-   },
-   {
-    "name": "NTV",
-    "url": "https://ntv.st/",
-    "mirrors": [
-     "https://ntvs.cx/"
-    ],
-    "tags": [
-     "TV",
-     "Sports",
-     "Aggregator"
-    ],
-    "group": "Live TV",
-    "pick": true,
-    "index": false,
-    "health": "dead"
-   },
-   {
-    "name": "sports4u",
-    "url": "https://sports4u.st/",
-    "mirrors": [],
-    "tags": [],
-    "group": "Live Sports",
-    "pick": true,
-    "index": false,
-    "health": "dead"
-   },
-   {
-    "name": "Watch-Wrestling.eu",
-    "url": "https://watch-wrestling.eu/",
-    "mirrors": [],
-    "tags": [
-     "MMA",
-     "Wrestling Replays"
-    ],
-    "group": "Sports Replays",
-    "pick": true,
-    "index": false,
-    "health": "dead"
    }
   ],
   "anime": [
@@ -8073,7 +8047,8 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "KotoPlay",
@@ -8156,7 +8131,8 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "AniLight",
@@ -8170,7 +8146,8 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "NekoWatch",
@@ -8231,7 +8208,8 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "WeebTube",
@@ -8247,7 +8225,8 @@
     "group": "Anime Streaming",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "JustAnime",
@@ -8597,6 +8576,19 @@
    {
     "name": "WatchAnimeX",
     "url": "https://watchanimez.me/",
+    "mirrors": [],
+    "tags": [
+     "Sub",
+     "Dub",
+     "Auto-Next"
+    ],
+    "group": "Anime Streaming",
+    "pick": false,
+    "index": false
+   },
+   {
+    "name": "KOIanime",
+    "url": "https://koianime.lol/",
     "mirrors": [],
     "tags": [
      "Sub",
@@ -9041,6 +9033,22 @@
   ],
   "live": [
    {
+    "name": "NTV",
+    "url": "https://ntv.st/",
+    "mirrors": [
+     "https://ntvs.cx/"
+    ],
+    "tags": [
+     "TV",
+     "Sports",
+     "Aggregator"
+    ],
+    "group": "Live TV",
+    "pick": true,
+    "index": false,
+    "health": "ok"
+   },
+   {
     "name": "StreamSports99",
     "url": "https://streamsports99.is/live-tv",
     "mirrors": [],
@@ -9081,7 +9089,8 @@
     "group": "Live TV",
     "pick": true,
     "index": false,
-    "health": "ok"
+    "health": "ok",
+    "stable": true
    },
    {
     "name": "Famelack",
@@ -9461,22 +9470,6 @@
     "pick": false,
     "index": false,
     "health": "challenged"
-   },
-   {
-    "name": "NTV",
-    "url": "https://ntv.st/",
-    "mirrors": [
-     "https://ntvs.cx/"
-    ],
-    "tags": [
-     "TV",
-     "Sports",
-     "Aggregator"
-    ],
-    "group": "Live TV",
-    "pick": true,
-    "index": false,
-    "health": "dead"
    }
   ],
   "more": [
