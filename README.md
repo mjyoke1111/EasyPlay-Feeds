@@ -15,7 +15,7 @@ Standalone, automated, **100% keyless** feed generators and JSON index repositor
 
 ## Usage in easyPLAY
 
-Open [easyPLAY](https://mjyoke1111.github.io/EasyPlay/) → **Settings → Sources** and click **Add this index** (or paste the Index URL above into **Add an index by link**).
+Open [easyPLAY](https://mjyoke1111.github.io/EasyPlay/) → **Settings → Sources** and click **Add this index** (or paste the Index URL above into **Add an index by link**). For self-hosting your own feeds fork, see [Self-Hosting: Pointing easyPLAY at your own feeds](https://github.com/mjyoke1111/EasyPlay/blob/main/docs/SELF-HOSTING.md#pointing-it-at-your-own-feeds).
 
 ## Reliability & CI Validation
 
