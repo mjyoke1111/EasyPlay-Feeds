@@ -99,12 +99,62 @@ export function parseSiteLine(line, group) {
   };
 }
 
+function loadDeeplinkStats() {
+  const dlPath = join(ROOT, 'feeds', 'deeplinks.json');
+  const map = new Map();
+  if (!existsSync(dlPath)) return map;
+  try {
+    const raw = JSON.parse(readFileSync(dlPath, 'utf8'));
+    for (const [host, v] of Object.entries(raw)) {
+      if (host.startsWith('@') || !v || typeof v !== 'object' || Array.isArray(v)) continue;
+      map.set(host.replace(/^www\./, '').toLowerCase(), v);
+    }
+  } catch { /* ignore invalid deeplinks */ }
+  return map;
+}
+
+function hostOfUrl(u) {
+  try {
+    return new URL(u).hostname.replace(/^www\./, '').toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+export function annotateDeeplinksMeta(rows, languages = {}) {
+  const dlMap = loadDeeplinkStats();
+  if (!dlMap.size) return;
+  const applyMeta = (list) => {
+    for (const s of list) {
+      let best = null;
+      for (const u of [s.url, ...(s.mirrors || [])]) {
+        const meta = dlMap.get(hostOfUrl(u));
+        if (meta && (!best || (meta.score || 0) > (best.score || 0))) best = meta;
+      }
+      if (!best) continue;
+      if (best.directExtract) s.directExtract = true;
+      if (best.stable) s.stable = true;
+      if (typeof best.score === 'number') s.score = best.score;
+      if (typeof best.avgMs === 'number' && best.avgMs > 0) s.avgMs = best.avgMs;
+      if (typeof best.maxHeight === 'number' && best.maxHeight > 0) s.maxHeight = best.maxHeight;
+      if (best.dead && !s.health) s.health = 'dead';
+      else if (best.cloudflare && !best.directExtract && !s.health) s.health = 'challenged';
+    }
+    return orderSites(list);
+  };
+  for (const r of Object.keys(rows)) rows[r] = applyMeta(rows[r]);
+  for (const l of Object.keys(languages)) languages[l] = applyMeta(languages[l]);
+}
+
 function orderSites(list) {
   const rank = (s) => {
-    const deadPenalty = s.health === 'dead' ? 20 : s.health === 'challenged' ? 10 : 0;
+    const deadPenalty = s.health === 'dead' ? 30 : s.health === 'challenged' ? 12 : 0;
     const base = s.pick ? 0 : s.index ? 2 : 1;
     const liveBonus = s.health === 'ok' ? -0.5 : 0;
-    return deadPenalty + base + liveBonus;
+    const directBonus = s.directExtract ? -2.0 : 0;
+    const stableBonus = s.stable ? -0.8 : 0;
+    const scoreBonus = typeof s.score === 'number' && s.score > 0 ? -(s.score / 1000) : 0;
+    return deadPenalty + base + liveBonus + directBonus + stableBonus + scoreBonus;
   };
   return [...list].sort((a, b) => rank(a) - rank(b));
 }
@@ -313,6 +363,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const okCount = [...probed.values()].filter((v) => v.health === 'ok').length;
     console.log(`probed ${probed.size} hosts (${okCount} healthy)`);
   }
+  annotateDeeplinksMeta(rows, languages);
   const count = new Set(Object.values(rows).flat().map((s) => s.url)).size;
   if (count < MIN_SITES) {
     console.error(`only ${count} sites found, keeping previous file`);
