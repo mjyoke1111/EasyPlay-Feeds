@@ -1,5 +1,12 @@
 # easyPLAY Feeds
 
+<p align="center">
+  <a href="https://github.com/mjyoke1111/EasyPlay-Feeds/stargazers"><img src="https://img.shields.io/github/stars/mjyoke1111/EasyPlay-Feeds?style=for-the-badge&color=FBBF24&label=Stars" alt="GitHub Stars"></a>
+  <a href="https://github.com/mjyoke1111/EasyPlay-Feeds/network/members"><img src="https://img.shields.io/github/forks/mjyoke1111/EasyPlay-Feeds?style=for-the-badge&color=38BDF8&label=Forks" alt="GitHub Forks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/mjyoke1111/EasyPlay-Feeds?style=for-the-badge&color=A78BFA&label=License" alt="License: MIT"></a>
+  <a href="https://buymeacoffee.com/mjyoke1111"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=071222&labelColor=0B192E" alt="Buy Me a Coffee"></a>
+</p>
+
 Standalone, automated, **100% keyless** feed generators and JSON index repository for [**easyPLAY**](https://mjyoke1111.github.io/EasyPlay/) — segregated cleanly from the easyPLAY application repositories.
 
 ## Raw Feed Endpoints
@@ -31,6 +38,17 @@ node scripts/feeds/languages.mjs
 node scripts/feeds/brands.mjs
 ```
 
+
+## Support
+
+<p align="center">
+  If <strong>easyPLAY Feeds</strong> saves you time, consider supporting ongoing development:
+</p>
+<p align="center">
+  <a href="https://buymeacoffee.com/mjyoke1111" target="_blank" rel="noopener noreferrer">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="48">
+  </a>
+</p>
 ## License
 
 MIT — see [LICENSE](LICENSE).
