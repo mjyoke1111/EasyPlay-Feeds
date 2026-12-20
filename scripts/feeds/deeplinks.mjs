@@ -135,12 +135,66 @@ async function fetchSnippet(url, headers = {}, timeoutMs = 5500) {
   }
 }
 
+export function normalizeVideoHeight(width, height) {
+  const w = Number.isFinite(width) && width > 0 ? width : 0;
+  const h = Number.isFinite(height) && height > 0 ? height : 0;
+  if (w >= 3800 || h >= 2100) return 2160;
+  if (w >= 2500 || h >= 1400) return 1440;
+  if (w >= 1900 || h >= 1060) return 1080;
+  if (w >= 1260 || h >= 700) return 720;
+  if (h >= 460) return 480;
+  return h > 0 ? h : 0;
+}
+
+const MODERN_4K_CODEC_RE = /(?:hev1|hvc1|av01|vp09)/i;
+
+function inferHeightFromBandwidth(bw, modernCodec) {
+  if (!Number.isFinite(bw) || bw <= 0) return 0;
+  if (bw >= (modernCodec ? 5_500_000 : 9_000_000)) return 2160;
+  if (bw >= (modernCodec ? 3_800_000 : 6_000_000)) return 1440;
+  if (bw >= 2_500_000) return 1080;
+  if (bw >= 1_000_000) return 720;
+  return 480;
+}
+
 export function parseMaxResolution(playlistText, fallbackHeight = 0) {
   let maxH = fallbackHeight || 0;
-  for (const m of playlistText.matchAll(/RESOLUTION=\d+x(\d{3,4})/gi)) {
-    const h = Number(m[1]);
-    if (Number.isFinite(h) && h > maxH && h <= 4320) maxH = h;
+  if (typeof playlistText !== 'string' || !playlistText) return maxH;
+
+  // HLS #EXT-X-STREAM-INF lines: capture both WxH and fall back to bitrate+codec when RESOLUTION is omitted.
+  const lines = playlistText.split(/\r?\n/);
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!/^#EXT-X-STREAM-INF:/i.test(line)) continue;
+    const resMatch = /RESOLUTION\s*=\s*"?(\d{3,4})\s*[xX]\s*(\d{3,4})"?/i.exec(line);
+    if (resMatch) {
+      const h = normalizeVideoHeight(Number(resMatch[1]), Number(resMatch[2]));
+      if (h > maxH && h <= 4320) maxH = h;
+      continue;
+    }
+    const peakBw = Number(/(?:^|,\s*)BANDWIDTH\s*=\s*(\d+)/i.exec(line)?.[1] ?? 0);
+    const avgBw = Number(/(?:^|,\s*)AVERAGE-BANDWIDTH\s*=\s*(\d+)/i.exec(line)?.[1] ?? 0);
+    const codecs = /CODECS\s*=\s*"([^"]+)"/i.exec(line)?.[1] ?? '';
+    const h = inferHeightFromBandwidth(Math.max(peakBw, avgBw), MODERN_4K_CODEC_RE.test(codecs));
+    if (h > maxH && h <= 4320) maxH = h;
   }
+
+  for (const m of playlistText.matchAll(/RESOLUTION\s*=\s*"?(\d{3,4})\s*[xX]\s*(\d{3,4})"?/gi)) {
+    const h = normalizeVideoHeight(Number(m[1]), Number(m[2]));
+    if (h > maxH && h <= 4320) maxH = h;
+  }
+
+  // DASH <Representation ... width="..." height="..."> pairs.
+  for (const m of playlistText.matchAll(/<Representation\b([^>]*)>/gi)) {
+    const attrs = m[1] || '';
+    const w = Number(/\bwidth\s*=\s*["']?(\d{3,4})["']?/i.exec(attrs)?.[1] ?? 0);
+    const rh = Number(/\bheight\s*=\s*["']?(\d{3,4})["']?/i.exec(attrs)?.[1] ?? 0);
+    if (w > 0 || rh > 0) {
+      const h = normalizeVideoHeight(w, rh);
+      if (h > maxH && h <= 4320) maxH = h;
+    }
+  }
+
   for (const m of playlistText.matchAll(/\bheight=["']?(\d{3,4})["']?/gi)) {
     const h = Number(m[1]);
     if (Number.isFinite(h) && h > maxH && h <= 4320) maxH = h;
@@ -399,16 +453,17 @@ export function computeHostScore(metrics, tpl) {
   }
 
   if (metrics.directExtract) {
-    score += 480;
+    score += 420;
     const ms = Math.max(1, metrics.avgMs || 5000);
-    const speedBonus = ms <= 800 ? 220 : Math.max(0, Math.round(220 - ((ms - 800) * 220) / 8200));
+    const speedBonus = ms <= 800 ? 160 : Math.max(0, Math.round(160 - ((ms - 800) * 160) / 8200));
     score += speedBonus;
-    score += Math.round((metrics.catalogCoverage || 0) * 180);
+    score += Math.round((metrics.catalogCoverage || 0) * 140);
     const h = metrics.maxHeight || 0;
-    if (h >= 2160) score += 120;
-    else if (h >= 1080) score += 85;
-    else if (h >= 720) score += 45;
-    else if (h >= 480) score += 20;
+    if (h >= 1600) score += 280;
+    else if (h >= 1440) score += 190;
+    else if (h >= 1080) score += 130;
+    else if (h >= 720) score += 65;
+    else if (h >= 480) score += 25;
   } else if (metrics.httpOk) {
     const ms = Math.max(1, metrics.avgMs || 3500);
     score += 140;

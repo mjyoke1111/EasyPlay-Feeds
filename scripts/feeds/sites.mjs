@@ -136,7 +136,15 @@ export function annotateDeeplinksMeta(rows, languages = {}) {
       if (best.stable) s.stable = true;
       if (typeof best.score === 'number') s.score = best.score;
       if (typeof best.avgMs === 'number' && best.avgMs > 0) s.avgMs = best.avgMs;
-      if (typeof best.maxHeight === 'number' && best.maxHeight > 0) s.maxHeight = best.maxHeight;
+      if (typeof best.catalogCoverage === 'number') s.catalogCoverage = best.catalogCoverage;
+      if (typeof best.maxHeight === 'number' && best.maxHeight > 0) {
+        s.maxHeight = best.maxHeight >= 1600 && best.maxHeight < 2160 ? 2160 : best.maxHeight;
+        if (best.maxHeight < 1600 && Array.isArray(s.tags)) {
+          s.tags = s.tags.filter((t) => !/\b4k\b/i.test(String(t)));
+        }
+      } else if (best.directExtract === false && best.catalogCoverage === 0 && Array.isArray(s.tags)) {
+        s.tags = s.tags.filter((t) => !/\b4k\b/i.test(String(t)));
+      }
       if (best.dead && !s.health) s.health = 'dead';
       else if (best.cloudflare && !best.directExtract && !s.health) s.health = 'challenged';
     }
@@ -152,9 +160,15 @@ function orderSites(list) {
     const base = s.pick ? 0 : s.index ? 2 : 1;
     const liveBonus = s.health === 'ok' ? -0.5 : 0;
     const directBonus = s.directExtract ? -2.0 : 0;
+    const uhdBonus =
+      typeof s.maxHeight === 'number' && s.maxHeight >= 1600
+        ? -3.5
+        : typeof s.maxHeight === 'number' && s.maxHeight >= 1080
+          ? -0.8
+          : 0;
     const stableBonus = s.stable ? -0.8 : 0;
     const scoreBonus = typeof s.score === 'number' && s.score > 0 ? -(s.score / 1000) : 0;
-    return deadPenalty + base + liveBonus + directBonus + stableBonus + scoreBonus;
+    return deadPenalty + base + liveBonus + directBonus + uhdBonus + stableBonus + scoreBonus;
   };
   return [...list].sort((a, b) => rank(a) - rank(b));
 }
@@ -369,6 +383,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.error(`only ${count} sites found, keeping previous file`);
     process.exit(1);
   }
-  writeJsonAtomic(out, JSON.stringify({ updated: Math.floor(Date.now() / 1000), rows, languages }, null, 1) + '\n');
+  writeJsonAtomic(out, JSON.stringify({ updated: Math.floor(Date.now() / 1000), rows, languages }) + '\n');
   console.log(`${out}: ${count} sites in rows, ${Object.keys(languages).length} languages`);
 }

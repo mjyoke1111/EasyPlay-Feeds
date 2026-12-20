@@ -5,7 +5,7 @@
   "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}",
   "stable": true,
   "directExtract": true,
-  "score": 940,
+  "score": 956,
   "avgMs": 3047,
   "maxHeight": 2160,
   "catalogCoverage": 1
@@ -16,130 +16,21 @@
   "episode": "/tv/{tmdb}/watch?season={season}&episode={episode}",
   "stable": true,
   "directExtract": true,
-  "score": 909,
+  "score": 931,
   "avgMs": 1988,
   "maxHeight": 2160,
   "catalogCoverage": 0.67
  },
- "aniclover.cc": {
-  "anime": "/watch/{anilist}/{episode}",
+ "vumeto.live": {
+  "movie": "/#/watch/movies/{tmdb}?type=movie",
+  "tv": "/#/title/series/{tmdb}?type=tv",
+  "episode": "/#/watch/series/{tmdb}?type=tv&season={season}&episode={episode}",
   "stable": true,
   "directExtract": true,
-  "score": 907,
-  "avgMs": 2961,
-  "maxHeight": 1080,
-  "catalogCoverage": 1
- },
- "anisnatch.cz": {
-  "anime": "/anime/watch/{mal}?ep={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 885,
-  "avgMs": 3785,
-  "maxHeight": 1080,
-  "catalogCoverage": 1
- },
- "anistream.one": {
-  "anime": "/watch/x-{anilist}-episode-{episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 883,
-  "avgMs": 3842,
-  "maxHeight": 1080,
-  "catalogCoverage": 1
- },
- "meguanime.com": {
-  "anime": "/anime/{anilist}/x?ep={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 874,
-  "avgMs": 4194,
-  "maxHeight": 1080,
-  "catalogCoverage": 1
- },
- "anisnatch.top": {
-  "anime": "/anime/watch/{mal}?ep={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 872,
-  "avgMs": 4269,
-  "maxHeight": 1080,
-  "catalogCoverage": 1
- },
- "anichan.to": {
-  "anime": "/watch/{anilist}/{episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 856,
-  "avgMs": 4846,
-  "maxHeight": 1080,
-  "catalogCoverage": 1
- },
- "movy.sx": {
-  "movie": "/movie/{tmdb}?play=true",
-  "tv": "/tv/{tmdb}",
-  "episode": "/tv/{tmdb}/{season}/{episode}?play=true",
-  "stable": true,
-  "directExtract": true,
-  "score": 855,
-  "avgMs": 3424,
-  "maxHeight": 720,
-  "catalogCoverage": 1
- },
- "bingr.st": {
-  "movie": "/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 851,
-  "avgMs": 2851,
-  "maxHeight": 1080,
+  "score": 871,
+  "avgMs": 5038,
+  "maxHeight": 2160,
   "catalogCoverage": 0.67
- },
- "4movie.in": {
-  "movie": "/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "stable": true,
-  "directExtract": true,
-  "score": 849,
-  "avgMs": 3622,
-  "maxHeight": 720,
-  "catalogCoverage": 1
- },
- "anidap.lol": {
-  "anime": "/watch?id={anilist}&ep={episode}&type={audio}",
-  "audio": {
-   "sub": "sub",
-   "dub": "dub"
-  },
-  "stable": true,
-  "directExtract": true,
-  "score": 847,
-  "avgMs": 5182,
-  "maxHeight": 1080,
-  "catalogCoverage": 1
- },
- "cinebytv.com": {
-  "movie": "/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "stable": true,
-  "directExtract": true,
-  "score": 838,
-  "avgMs": 5536,
-  "maxHeight": 1080,
-  "catalogCoverage": 1
- },
- "1waves.gd": {
-  "movie": "/movies/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "episode": "/tv/{tmdb}?streaming=true&season={season}&episode={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 836,
-  "avgMs": 4119,
-  "maxHeight": 720,
-  "catalogCoverage": 1
  },
  "atlantic.bz": {
   "episode": "/watch/{tmdb}/{season}/{episode}",
@@ -152,90 +43,19 @@
   },
   "stable": true,
   "directExtract": true,
-  "score": 826,
+  "score": 871,
   "avgMs": 5609,
   "maxHeight": 2160,
   "catalogCoverage": 0.75
- },
- "tsukuyomi.tv": {
-  "anime": "/watch/{anilist}/{episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 816,
-  "avgMs": 3195,
-  "catalogCoverage": 1
- },
- "ghostflix.st": {
-  "movie": "/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "episode": "/play?id={tmdb}&type=tv&season={season}&episode={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 813,
-  "avgMs": 4030,
-  "maxHeight": 480,
-  "catalogCoverage": 1
- },
- "pflix.net": {
-  "movie": "/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "episode": "/tv/{tmdb}/watch?season={season}&episode={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 796,
-  "avgMs": 4673,
-  "maxHeight": 480,
-  "catalogCoverage": 1
- },
- "cineruv.website": {
-  "episode": "/watch/{tmdb}/{season}/{episode}",
-  "movie": "/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "stable": true,
-  "directExtract": true,
-  "score": 793,
-  "avgMs": 5018,
-  "maxHeight": 1080,
-  "catalogCoverage": 0.67
- },
- "candlestream.xyz": {
-  "movie": "/watch/movie/{tmdb}",
-  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
-  "tv": "/watch/tv/{tmdb}",
-  "stable": true,
-  "directExtract": true,
-  "score": 792,
-  "avgMs": 4839,
-  "maxHeight": 480,
-  "catalogCoverage": 1
- },
- "vumeto.live": {
-  "movie": "/#/watch/movies/{tmdb}?type=movie",
-  "tv": "/#/title/series/{tmdb}?type=tv",
-  "episode": "/#/watch/series/{tmdb}?type=tv&season={season}&episode={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 792,
-  "avgMs": 5038,
-  "maxHeight": 1600,
-  "catalogCoverage": 0.67
- },
- "kyren.moe": {
-  "anime": "/player/{anilist}?ep={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 789,
-  "avgMs": 4207,
-  "catalogCoverage": 1
  },
  "vaultplayer.co.uk": {
   "movie": "/?tmdb={tmdb}&type=movie",
   "tv": "/?tmdb={tmdb}&type=tv",
   "stable": true,
   "directExtract": true,
-  "score": 789,
+  "score": 869,
   "avgMs": 5146,
-  "maxHeight": 1600,
+  "maxHeight": 2160,
   "catalogCoverage": 0.67
  },
  "cinebros.net": {
@@ -244,21 +64,152 @@
   "episode": "/watch/tv/{tmdb}?s={season}&e={episode}",
   "stable": true,
   "directExtract": true,
-  "score": 786,
+  "score": 838,
   "avgMs": 4285,
   "maxHeight": 2160,
   "catalogCoverage": 0.33
  },
- "rabbitmeow.online": {
-  "episode": "/player/tv/{tmdb}/{season}/{episode}",
+ "aniclover.cc": {
+  "anime": "/watch/{anilist}/{episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 808,
+  "avgMs": 2961,
+  "maxHeight": 1080,
+  "catalogCoverage": 1
+ },
+ "anisnatch.cz": {
+  "anime": "/anime/watch/{mal}?ep={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 792,
+  "avgMs": 3785,
+  "maxHeight": 1080,
+  "catalogCoverage": 1
+ },
+ "reelix.ac": {
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 792,
+  "avgMs": 6639,
+  "maxHeight": 2160,
+  "catalogCoverage": 0.33
+ },
+ "anistream.one": {
+  "anime": "/watch/x-{anilist}-episode-{episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 791,
+  "avgMs": 3842,
+  "maxHeight": 1080,
+  "catalogCoverage": 1
+ },
+ "meguanime.com": {
+  "anime": "/anime/{anilist}/x?ep={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 784,
+  "avgMs": 4194,
+  "maxHeight": 1080,
+  "catalogCoverage": 1
+ },
+ "anisnatch.top": {
+  "anime": "/anime/watch/{mal}?ep={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 782,
+  "avgMs": 4269,
+  "maxHeight": 1080,
+  "catalogCoverage": 1
+ },
+ "anichan.to": {
+  "anime": "/watch/{anilist}/{episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 771,
+  "avgMs": 4846,
+  "maxHeight": 1080,
+  "catalogCoverage": 1
+ },
+ "bingr.st": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 764,
+  "avgMs": 2851,
+  "maxHeight": 1080,
+  "catalogCoverage": 0.67
+ },
+ "anidap.lol": {
+  "anime": "/watch?id={anilist}&ep={episode}&type={audio}",
+  "audio": {
+   "sub": "sub",
+   "dub": "dub"
+  },
+  "stable": true,
+  "directExtract": true,
+  "score": 764,
+  "avgMs": 5182,
+  "maxHeight": 1080,
+  "catalogCoverage": 1
+ },
+ "cinebytv.com": {
   "movie": "/movie/{tmdb}",
   "tv": "/tv/{tmdb}",
   "stable": true,
   "directExtract": true,
-  "score": 750,
-  "avgMs": 3457,
-  "maxHeight": 462,
+  "score": 758,
+  "avgMs": 5536,
+  "maxHeight": 1080,
+  "catalogCoverage": 1
+ },
+ "movy.sx": {
+  "movie": "/movie/{tmdb}?play=true",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}/{season}/{episode}?play=true",
+  "stable": true,
+  "directExtract": true,
+  "score": 734,
+  "avgMs": 3424,
+  "maxHeight": 720,
+  "catalogCoverage": 1
+ },
+ "4movie.in": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": true,
+  "directExtract": true,
+  "score": 730,
+  "avgMs": 3622,
+  "maxHeight": 720,
+  "catalogCoverage": 1
+ },
+ "cineruv.website": {
+  "episode": "/watch/{tmdb}/{season}/{episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": true,
+  "directExtract": true,
+  "score": 722,
+  "avgMs": 5018,
+  "maxHeight": 1080,
   "catalogCoverage": 0.67
+ },
+ "1waves.gd": {
+  "movie": "/movies/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}?streaming=true&season={season}&episode={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 720,
+  "avgMs": 4119,
+  "maxHeight": 720,
+  "catalogCoverage": 1
  },
  "lemovie.site": {
   "movie": "/movie/{tmdb}",
@@ -266,28 +217,109 @@
   "episode": "/watch/tv/{tmdb}/{season}/{episode}",
   "stable": true,
   "directExtract": true,
-  "score": 747,
+  "score": 685,
   "avgMs": 4429,
   "maxHeight": 1080,
   "catalogCoverage": 0.33
+ },
+ "ghostflix.st": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/play?id={tmdb}&type=tv&season={season}&episode={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 682,
+  "avgMs": 4030,
+  "maxHeight": 480,
+  "catalogCoverage": 1
  },
  "cinefork.net": {
   "movie": "/media/tmdb-movie-{tmdb}",
   "tv": "/media/tmdb-tv-{tmdb}",
   "stable": true,
   "directExtract": true,
-  "score": 737,
+  "score": 681,
   "avgMs": 7107,
   "maxHeight": 1080,
   "catalogCoverage": 0.67
+ },
+ "tsukuyomi.tv": {
+  "anime": "/watch/{anilist}/{episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 673,
+  "avgMs": 3195,
+  "catalogCoverage": 1
+ },
+ "pflix.net": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}/watch?season={season}&episode={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 669,
+  "avgMs": 4673,
+  "maxHeight": 480,
+  "catalogCoverage": 1
+ },
+ "candlestream.xyz": {
+  "movie": "/watch/movie/{tmdb}",
+  "episode": "/watch/tv/{tmdb}/{season}/{episode}",
+  "tv": "/watch/tv/{tmdb}",
+  "stable": true,
+  "directExtract": true,
+  "score": 666,
+  "avgMs": 4839,
+  "maxHeight": 480,
+  "catalogCoverage": 1
+ },
+ "cineshine.org": {
+  "movie": "/movie/detail/{tmdb}",
+  "tv": "/tv/detail/{tmdb}",
+  "episode": "/tv/watch/{tmdb}?season={season}&episode={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 663,
+  "avgMs": 5554,
+  "maxHeight": 1080,
+  "catalogCoverage": 0.33
+ },
+ "kyren.moe": {
+  "anime": "/player/{anilist}?ep={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 654,
+  "avgMs": 4207,
+  "catalogCoverage": 1
  },
  "streamwatch.online": {
   "movie": "/media/tmdb-movie-{tmdb}",
   "tv": "/media/tmdb-tv-{tmdb}",
   "stable": true,
   "directExtract": true,
-  "score": 735,
+  "score": 625,
   "avgMs": 6957,
+  "maxHeight": 480,
+  "catalogCoverage": 1
+ },
+ "rabbitmeow.online": {
+  "episode": "/player/tv/{tmdb}/{season}/{episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": true,
+  "directExtract": true,
+  "score": 622,
+  "avgMs": 3457,
+  "maxHeight": 462,
+  "catalogCoverage": 0.67
+ },
+ "thugtv.st": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": true,
+  "directExtract": true,
+  "score": 616,
+  "avgMs": 7416,
   "maxHeight": 480,
   "catalogCoverage": 1
  },
@@ -297,39 +329,29 @@
   "tv": "/watch/{tmdb}?s=1&e=1&me=tv",
   "stable": true,
   "directExtract": true,
-  "score": 724,
+  "score": 614,
   "avgMs": 5162,
   "maxHeight": 535,
   "catalogCoverage": 0.67
- },
- "reelix.ac": {
-  "movie": "/watch/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 722,
-  "avgMs": 6639,
-  "maxHeight": 2160,
-  "catalogCoverage": 0.33
- },
- "thugtv.st": {
-  "movie": "/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "stable": true,
-  "directExtract": true,
-  "score": 722,
-  "avgMs": 7416,
-  "maxHeight": 480,
-  "catalogCoverage": 1
  },
  "zoryva.me": {
   "movie": "/movie/{tmdb}",
   "tv": "/tv/{tmdb}",
   "stable": true,
   "directExtract": true,
-  "score": 721,
+  "score": 612,
   "avgMs": 5276,
+  "maxHeight": 480,
+  "catalogCoverage": 0.67
+ },
+ "primeshows.org": {
+  "movie": "/movies/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}",
+  "stable": true,
+  "directExtract": true,
+  "score": 599,
+  "avgMs": 5902,
   "maxHeight": 480,
   "catalogCoverage": 0.67
  },
@@ -338,38 +360,16 @@
   "tv": "/watch/tv/{tmdb}",
   "stable": true,
   "directExtract": true,
-  "score": 717,
+  "score": 595,
   "avgMs": 2372,
   "catalogCoverage": 0.33
- },
- "cineshine.org": {
-  "movie": "/movie/detail/{tmdb}",
-  "tv": "/tv/detail/{tmdb}",
-  "episode": "/tv/watch/{tmdb}?season={season}&episode={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 716,
-  "avgMs": 5554,
-  "maxHeight": 1080,
-  "catalogCoverage": 0.33
- },
- "primeshows.org": {
-  "movie": "/movies/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "episode": "/watch/tv/{tmdb}?season={season}&episode={episode}",
-  "stable": true,
-  "directExtract": true,
-  "score": 704,
-  "avgMs": 5902,
-  "maxHeight": 480,
-  "catalogCoverage": 0.67
  },
  "cinestream2.kje.us": {
   "movie": "/watch/movie/{tmdb}",
   "tv": "/watch/tv/{tmdb}",
   "stable": true,
   "directExtract": true,
-  "score": 697,
+  "score": 581,
   "avgMs": 3123,
   "catalogCoverage": 0.33
  },
@@ -378,7 +378,7 @@
   "tv": "/media/tmdb-tv-{tmdb}",
   "stable": true,
   "directExtract": true,
-  "score": 643,
+  "score": 552,
   "avgMs": 5854,
   "maxHeight": 532,
   "catalogCoverage": 0.33
@@ -389,7 +389,7 @@
   "episode": "/tv/watch/{tmdb}/{season}/{episode}",
   "stable": true,
   "directExtract": true,
-  "score": 606,
+  "score": 514,
   "avgMs": 6521,
   "maxHeight": 462,
   "catalogCoverage": 0.33
@@ -403,6 +403,26 @@
   "directExtract": false,
   "score": 266,
   "avgMs": 451,
+  "catalogCoverage": 0
+ },
+ "netplayz.icu": {
+  "movie": "/watch?type=movie&id={tmdb}",
+  "tv": "/watch?type=tv&id={tmdb}",
+  "episode": "/watch?type=tv&id={tmdb}&s={season}&e={episode}",
+  "stable": false,
+  "directExtract": false,
+  "score": 263,
+  "avgMs": 35,
+  "catalogCoverage": 0
+ },
+ "snowstream.vercel.app": {
+  "episode": "/tv/{tmdb}/watch?season={season}&episode={episode}",
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "stable": false,
+  "directExtract": false,
+  "score": 263,
+  "avgMs": 65,
   "catalogCoverage": 0
  },
  "flixzy.mooo.com": {
@@ -526,6 +546,15 @@
   "directExtract": false,
   "score": 252,
   "avgMs": 562,
+  "catalogCoverage": 0
+ },
+ "heartiveplaystv.pages.dev": {
+  "movie": "/#/movie/{tmdb}",
+  "tv": "/#/tv/{tmdb}",
+  "stable": false,
+  "directExtract": false,
+  "score": 251,
+  "avgMs": 37,
   "catalogCoverage": 0
  },
  "dulo.mov": {
@@ -743,6 +772,15 @@
   "directExtract": false,
   "score": 238,
   "avgMs": 613,
+  "catalogCoverage": 0
+ },
+ "cinecat.eu": {
+  "movie": "/media/tmdb-movie-{tmdb}",
+  "tv": "/media/tmdb-tv-{tmdb}",
+  "stable": false,
+  "directExtract": false,
+  "score": 237,
+  "avgMs": 661,
   "catalogCoverage": 0
  },
  "watchanimez.me": {
@@ -992,61 +1030,6 @@
   "catalogCoverage": 0,
   "cloudflare": true
  },
- "sweetfox.st": {
-  "movie": "/#watch/movie/{tmdb}",
-  "tv": "/#title/tv/{tmdb}",
-  "episode": "/#watch/tv/{tmdb}?s={season}&e={episode}",
-  "stable": false,
-  "directExtract": false,
-  "score": 95,
-  "avgMs": 60,
-  "catalogCoverage": 0,
-  "cloudflare": true
- },
- "fishystream-app.pages.dev": {
-  "movie": "/watch/{tmdb}?type=movie",
-  "tv": "/watch/{tmdb}?type=tv",
-  "episode": "/watch/{tmdb}?type=tv&season={season}&episode={episode}",
-  "stable": false,
-  "directExtract": false,
-  "score": 95,
-  "avgMs": 68,
-  "catalogCoverage": 0,
-  "cloudflare": true
- },
- "watched.cx": {
-  "movie": "/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "episode": "/tv/{tmdb}?s={season}&e={episode}",
-  "stable": false,
-  "directExtract": false,
-  "score": 95,
-  "avgMs": 983,
-  "catalogCoverage": 0,
-  "cloudflare": true
- },
- "willowmovies.com": {
-  "movie": "/stream/movie/{tmdb}",
-  "tv": "/stream/tv/{tmdb}?s=1&e=1",
-  "episode": "/stream/tv/{tmdb}?s={season}&e={episode}",
-  "stable": false,
-  "directExtract": false,
-  "score": 95,
-  "avgMs": 1034,
-  "catalogCoverage": 0,
-  "cloudflare": true
- },
- "stellar.rip": {
-  "episode": "/watch/tv/{tmdb}-{season}-{episode}",
-  "movie": "/watch/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "stable": false,
-  "directExtract": false,
-  "score": 95,
-  "avgMs": 1051,
-  "catalogCoverage": 0,
-  "cloudflare": true
- },
  "novahd.cc": {
   "movie": "/watch/m/{tmdb}",
   "episode": "/watch/s/{tmdb}/{season}/{episode}",
@@ -1099,6 +1082,28 @@
   "directExtract": false,
   "score": 80,
   "avgMs": 47,
+  "catalogCoverage": 0,
+  "cloudflare": true
+ },
+ "sweetfox.st": {
+  "movie": "/#watch/movie/{tmdb}",
+  "tv": "/#title/tv/{tmdb}",
+  "episode": "/#watch/tv/{tmdb}?s={season}&e={episode}",
+  "stable": false,
+  "directExtract": false,
+  "score": 80,
+  "avgMs": 60,
+  "catalogCoverage": 0,
+  "cloudflare": true
+ },
+ "fishystream-app.pages.dev": {
+  "movie": "/watch/{tmdb}?type=movie",
+  "tv": "/watch/{tmdb}?type=tv",
+  "episode": "/watch/{tmdb}?type=tv&season={season}&episode={episode}",
+  "stable": false,
+  "directExtract": false,
+  "score": 80,
+  "avgMs": 68,
   "catalogCoverage": 0,
   "cloudflare": true
  },
@@ -1157,33 +1162,38 @@
   "catalogCoverage": 0,
   "cloudflare": true
  },
- "2dhive.com": {
-  "anime": "/episode?anime={mal}&ep_num={episode}",
+ "watched.cx": {
+  "movie": "/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
+  "episode": "/tv/{tmdb}?s={season}&e={episode}",
   "stable": false,
   "directExtract": false,
-  "score": 75,
-  "avgMs": 555,
+  "score": 80,
+  "avgMs": 983,
   "catalogCoverage": 0,
   "cloudflare": true
  },
- "yumezone.live": {
-  "anime": "/watch/{anilist}/{episode}",
+ "willowmovies.com": {
+  "movie": "/stream/movie/{tmdb}",
+  "tv": "/stream/tv/{tmdb}?s=1&e=1",
+  "episode": "/stream/tv/{tmdb}?s={season}&e={episode}",
   "stable": false,
   "directExtract": false,
-  "score": 75,
-  "avgMs": 1083,
+  "score": 80,
+  "avgMs": 1034,
   "catalogCoverage": 0,
   "cloudflare": true
  },
- "netplayz.icu": {
-  "movie": "/watch?type=movie&id={tmdb}",
-  "tv": "/watch?type=tv&id={tmdb}",
-  "episode": "/watch?type=tv&id={tmdb}&s={season}&e={episode}",
+ "stellar.rip": {
+  "episode": "/watch/tv/{tmdb}-{season}-{episode}",
+  "movie": "/watch/movie/{tmdb}",
+  "tv": "/tv/{tmdb}",
   "stable": false,
   "directExtract": false,
-  "score": 60,
-  "avgMs": 35,
-  "catalogCoverage": 0
+  "score": 80,
+  "avgMs": 1051,
+  "catalogCoverage": 0,
+  "cloudflare": true
  },
  "kdesa.stream": {
   "movie": "/media/tmdb-movie-{tmdb}",
@@ -1194,16 +1204,6 @@
   "catalogCoverage": 0,
   "cloudflare": true
  },
- "snowstream.vercel.app": {
-  "episode": "/tv/{tmdb}/watch?season={season}&episode={episode}",
-  "movie": "/movie/{tmdb}",
-  "tv": "/tv/{tmdb}",
-  "stable": false,
-  "directExtract": false,
-  "score": 60,
-  "avgMs": 65,
-  "catalogCoverage": 0
- },
  "fmfau.com": {
   "movie": "/media/tmdb-movie-{tmdb}",
   "tv": "/media/tmdb-tv-{tmdb}",
@@ -1211,6 +1211,15 @@
   "directExtract": false,
   "score": 60,
   "avgMs": 467,
+  "catalogCoverage": 0,
+  "cloudflare": true
+ },
+ "2dhive.com": {
+  "anime": "/episode?anime={mal}&ep_num={episode}",
+  "stable": false,
+  "directExtract": false,
+  "score": 60,
+  "avgMs": 555,
   "catalogCoverage": 0,
   "cloudflare": true
  },
@@ -1233,23 +1242,14 @@
   "catalogCoverage": 0,
   "cloudflare": true
  },
- "heartiveplaystv.pages.dev": {
-  "movie": "/#/movie/{tmdb}",
-  "tv": "/#/tv/{tmdb}",
+ "yumezone.live": {
+  "anime": "/watch/{anilist}/{episode}",
   "stable": false,
   "directExtract": false,
-  "score": 50,
-  "avgMs": 37,
-  "catalogCoverage": 0
- },
- "cinecat.eu": {
-  "movie": "/media/tmdb-movie-{tmdb}",
-  "tv": "/media/tmdb-tv-{tmdb}",
-  "stable": false,
-  "directExtract": false,
-  "score": 50,
-  "avgMs": 661,
-  "catalogCoverage": 0
+  "score": 60,
+  "avgMs": 1083,
+  "catalogCoverage": 0,
+  "cloudflare": true
  },
  "allaboutmovies.pages.dev": {
   "movie": "/movie/{tmdb}",
