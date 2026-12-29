@@ -1,11 +1,11 @@
 # easyPLAY Feeds
 
 <p align="center">
-  <a href="https://github.com/mjyoke1111/EasyPlay-Feeds/stargazers"><img src="https://img.shields.io/github/stars/mjyoke1111/EasyPlay-Feeds?style=for-the-badge&color=FBBF24&label=Stars" alt="GitHub Stars"></a>
-  <a href="https://github.com/mjyoke1111/EasyPlay-Feeds/network/members"><img src="https://img.shields.io/github/forks/mjyoke1111/EasyPlay-Feeds?style=for-the-badge&color=38BDF8&label=Forks" alt="GitHub Forks"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/mjyoke1111/EasyPlay-Feeds?style=for-the-badge&color=A78BFA&label=License" alt="License: MIT"></a>
-  <a href="https://github.com/mjyoke1111/EasyPlay-Feeds/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/mjyoke1111/EasyPlay-Feeds/validate.yml?branch=main&style=for-the-badge&label=CI" alt="CI"></a>
-  <a href="https://buymeacoffee.com/mjyoke1111"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=071222&labelColor=0B192E" alt="Buy Me a Coffee"></a>
+  <a href="https://github.com/mjyoke1111/EasyPlay-Feeds/stargazers"><img src="docs/badge-stars.svg" alt="GitHub Stars"></a>
+  <a href="https://github.com/mjyoke1111/EasyPlay-Feeds/network/members"><img src="docs/badge-forks.svg" alt="GitHub Forks"></a>
+  <a href="LICENSE"><img src="docs/badge-license.svg" alt="License: MIT"></a>
+  <a href="https://github.com/mjyoke1111/EasyPlay-Feeds/actions/workflows/validate.yml"><img src="docs/badge-ci.svg" alt="CI"></a>
+  <a href="https://buymeacoffee.com/mjyoke1111"><img src="docs/badge-buy-me-a-coffee.svg" alt="Buy Me a Coffee"></a>
 </p>
 
 Standalone, automated, **100% keyless** feed generators and JSON index repository for [**easyPLAY**](https://mjyoke1111.github.io/EasyPlay/) — segregated cleanly from the easyPLAY application repositories.
